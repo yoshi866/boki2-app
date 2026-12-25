@@ -645,6 +645,45 @@ body.bm-edit .pgdel{display:block}
 .lostbtns .btn small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
 .anspg img,.pg img{background:#fff}
 
+/* ---------- まとめて取り込み・写真の整理 ---------- */
+.allpick{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:18px 16px;cursor:pointer}
+.allpick b{font-size:18px} .allpick small{font-weight:500;font-size:13px}
+.wizmore{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.wizmore summary{color:var(--sub);font-size:13px;cursor:pointer}
+.wizmore[open] summary{margin-bottom:10px}
+.orgs{border-left:5px solid var(--rc);background:var(--bg);border-radius:0 12px 12px 0;padding:8px 10px 10px;margin:10px 0 0}
+.orgs.r-prob,.rk-prob{--rc:var(--debit)} .orgs.r-sheet,.rk-sheet{--rc:var(--accent)} .orgs.r-ans,.rk-ans{--rc:var(--credit)}
+.orgs{color:var(--text)}
+.orgs h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;color:var(--rc)}
+.orgs h3 span{font-size:12px;font-weight:600;color:var(--sub)} .orgs h3 .mini{margin-left:auto}
+.orgs>.sub{margin:0}
+.orgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.orgp{position:relative;display:flex;flex-direction:column;padding:3px;border:2px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;min-width:0}
+.orgp .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;font-size:11px;color:var(--sub);overflow:hidden}
+.orgp img{max-width:100%;max-height:100%;display:block;pointer-events:none}
+.orgp .cap{display:flex;align-items:baseline;gap:5px;justify-content:center;min-height:20px;line-height:20px;font-size:13px;white-space:nowrap}
+.orgp .cap small{font-size:10px;color:var(--sub);font-weight:700}
+.orgp.sel{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-weak)}
+.orgp .sn{position:absolute;top:5px;right:5px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:var(--violet);color:#fff;font-style:normal;font-weight:800;font-size:13px;text-align:center}
+.orgend{border:2px dashed var(--violet);border-radius:10px;background:none;color:var(--violet);font-size:12px;font-weight:700;min-height:90px}
+.orgk,.orgt{display:flex;gap:6px;align-items:center}
+.orgk span{font-size:12px;color:var(--sub);flex-shrink:0}
+.orgk .tool{flex:1;border-color:var(--rc);color:var(--rc);font-weight:800;font-size:14px;height:42px}
+.orgk .tool.on{background:var(--rc);color:var(--card)}
+.orgspan{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin:6px 0;min-height:26px}
+.orgspan input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.orgt{margin:2px 0 8px} .orgt .tool{flex:1 1 auto;padding:0 6px;font-size:13px;white-space:nowrap;height:40px;min-width:0} .orgt .del{color:var(--ng)}
+.orgsheet .bmpad .actions .btn{padding:12px 10px}
+.zoomview{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);border:none;display:flex;align-items:center;justify-content:center;padding:12px}
+.zoomview img{max-width:100%;max-height:100%} .zoomview span{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));color:#fff;background:rgba(0,0,0,.6);border-radius:999px;padding:6px 14px;font-size:13px}
+.exhead .homebtn{white-space:nowrap;flex-shrink:0}
+.exhead .qtop-r{min-width:0} .exhead .doctitle{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nostamp [data-act=docbad]{display:none}
+body:has(#modal.show) .toast{bottom:auto;top:calc(16px + env(safe-area-inset-top));z-index:70}
+@media (max-width:520px){ .v-doc .exhead .homebtn{padding-left:9px;padding-right:9px;font-size:13px} .v-doc .doctitle{font-size:12px} .v-doc .bmbtn:not(.warn) .lb{display:none} }
+.docbig{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1.5px solid var(--line);margin:0 0 14px;padding:12px 16px}
+.docbig .ic{font-size:24px} .docbig>span:nth-child(2){flex:1;min-width:0} .docbig b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .docbig small{display:block;font-size:12px;font-weight:500;color:var(--sub)} .docbig i{font-style:normal;color:var(--sub)}
+
 /* ---------- メモ・電卓・問題・解答のパネル ---------- */
 body{--padh:52vh}
 body.pad-calc{--padh:min(560px, 82vh)}   /* 電卓はキーが6段あるので、少し高くする */
@@ -2264,6 +2303,7 @@ function renderHome(){
     </div><div class="hB">
     <button class="btn primary bigbtn" data-act="smart"><span class="ic">▶</span><span><b>サクッと5問</b><small>苦手・未学習・復習どきの問題からおすすめ</small></span></button>
     <button class="btn exbig" data-act="go" data-v="exams"><span class="ic">📝</span><span><b>本試験形式で解く</b><small>⏱ 90分の模擬試験・第2〜5問の形式・教科書や過去問の写真にも書き込める</small></span></button>
+    <div id="lastdoc"></div>
     <div class="quick">
       <button data-act="ox"><span class="ic">⚡</span><b>○×スピード</b><small>10問・1タップで答える</small></button>
       <button data-act="one"><span class="ic">🎲</span><b>1問だけ</b><small>30秒でできる</small></button>
@@ -2286,6 +2326,11 @@ function renderHome(){
     </details>
     </div></div>
     <p class="note">学習記録はこの端末のブラウザ内に保存されます</p>`;
+  DB.docs().then(async ds => {
+    const box = document.getElementById('lastdoc'), d = ds.sort((a, b) => (b.opened||b.ts) - (a.opened||a.ts))[0]; if(!box || !d) return;
+    const pos = await DB.ink(d.id+':pos').catch(() => null);
+    box.innerHTML = `<button class="btn docbig" data-act="lastdoc" data-id="${d.id}"><span class="ic">📖</span><span><b>${esc(d.name)}</b><small>教科書・問題集の続き${pos && pos.n != null ? `（問題 ${pos.n}）` : ''}</small></span><i>›</i></button>`;
+  }).catch(() => {});
   if(sessionStorage.getItem('openDetails')){ view.querySelector('details').open = true; sessionStorage.removeItem('openDetails'); }
 }
 
@@ -2306,7 +2351,7 @@ function showBasics(){
     <button class="btn primary" data-act="closeModal">とじる</button>`);
 }
 function openModal(html){ const m = document.getElementById('modal'); m.innerHTML = `<div class="sheet">${html}</div>`; m.classList.add('show'); }
-function closeModal(){ document.getElementById('modal').classList.remove('show'); rev = null; if(bmr){ bmr = null; if(docv) renderBm(); } }
+function closeModal(){ document.getElementById('modal').classList.remove('show'); rev = null; org = null; document.querySelector('.zoomview')?.click(); if(bmr){ bmr = null; if(docv) renderBm(); } }
 
 /* =========================================================
    仕訳を入力する出題
@@ -2945,8 +2990,8 @@ function renderExams(){
     <div class="card"><h2>🏭 工業簿記（第4問・第5問）</h2>${grp('工業', ['第4問','第5問'])}</div>
     </div><div class="hC">
     <div class="card" id="mydocs"><h2>📷 教科書・過去問の写真に書き込む</h2>
-      <p class="sub" style="margin:0 0 10px">教科書・問題集・過去問の<b>問題・解答用紙・解答</b>の写真（PDFも可）を、章ごとにまとめて取り込めます。解答用紙に Apple Pencil で書き、問題は横に表示、「📖 解答」で答え合わせ。写真の<b>問題番号を自動で読み取る</b>ので、番号を選ぶだけで問題・解答用紙・解答がその場所に移動します。<b>○△× のスタンプ</b>で採点し、「次の×△」で解き直す場所へ飛べます。データはこの端末の中だけに保存されます。</p>
-      <button class="btn primary" data-act="wiznew0">＋ 問題を取り込む（写真・PDF）</button>
+      <p class="sub" style="margin:0 0 10px">手持ちの本の写真（PDFも可）を<b>まとめて選ぶだけ</b>。自動で並べて 問題・解答用紙・解答 に分けます。番号を選ぶと3つがその問題へ移動。Apple Pencil で書いて、○△×スタンプで採点できます。写真はこの端末の中だけに保存します。</p>
+      <button class="btn primary" data-act="wiznew0">＋ 写真・PDFを取り込む</button>
       <label class="btn filebtn" style="margin-top:8px">📥 共有ファイルから取り込む（.boki2）<input type="file" id="setfile" hidden></label>
       <p class="sub" style="margin:8px 0 0;font-size:12px">iPhone で撮って取り込んだ問題は、一覧の 📤 から AirDrop などで iPad に送れます（書き込みと○△×も一緒に送られます）。</p>
       <div id="doclist"><p class="sub" style="margin:10px 0 0">読み込み中…</p></div>
@@ -3039,8 +3084,8 @@ async function pdfPages(file, prog){
   return out;
 }
 // 確認画面用の小さな画像（大きな写真を何十枚も並べると iPhone のメモリが足りなくなるため）
-function thumbOf(c){
-  const t = document.createElement('canvas'), k = 150 / c.width; t.width = 150; t.height = Math.max(1, Math.round(c.height*k));
+function thumbOf(c, cw = c.width, ch = c.height){
+  const t = document.createElement('canvas'), k = 240 / Math.max(cw, ch*0.75); t.width = Math.round(cw*k); t.height = Math.max(1, Math.round(ch*k));
   t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
   const u = t.toDataURL('image/jpeg', 0.6); t.width = t.height = 0; return u;
 }
@@ -3078,6 +3123,8 @@ function docItems(d){
   const items = Array.from({length:n}, () => ({prob:[], sheet:[], ans:[]}));
   d.pages.forEach((p, i) => { if(!p.del) items[p.q][p.role === 'sheet' ? 'sheet' : 'prob'].push(i); });   // 削除した写真（del）は飛ばす
   (d.ans || []).forEach((a, j) => { if(a.del) return; if(a.q == null) items.forEach(it => it.ans.push(j)); else items[a.q].ans.push(j); });
+  const od = l => (a, b) => (l[a].o ?? 1e6 + a) - (l[b].o ?? 1e6 + b);   // 「写真の整理」で決めた順番（o）。あとから足した写真は最後
+  items.forEach(it => { it.prob.sort(od(d.pages)); it.sheet.sort(od(d.pages)); it.ans.sort(od(d.ans || [])); });
   return items;
 }
 function toV2(d){
@@ -3125,24 +3172,28 @@ function openWizard(docId, q){
   const pick = (r, req) => `<label class="pickrow"><span class="pr-l"><b>${r==='prob'?'①':r==='sheet'?'②':'③'} ${ROLE[r]}</b><small>${req ? '必須' : 'なければ空のままでOK'}</small></span>
     <span class="pr-c" id="wc-${r}">未選択</span><span class="mini">選ぶ</span><input type="file" class="wizfile" data-role="${r}" accept="application/pdf,image/*" multiple hidden></label>`;
   const addTo = q != null;
-  openModal(`<h2>📷 ${addTo ? `問${q+1}にページを追加` : docId ? '問題を追加で取り込む' : '問題を取り込む'}</h2>
+  openModal(`<h2>📷 ${addTo ? '写真を追加' : docId ? '別の章を取り込む' : '教科書・問題集を取り込む'}</h2>
+    <label class="btn primary filebtn allpick"><b>写真・PDFをまとめて選ぶ</b><small>問題も解答用紙も解答も、ぜんぶ一度に選んでOK</small><input type="file" id="allfile" accept="application/pdf,image/*" multiple hidden></label>
+    <ol class="help" style="margin:12px 0 0"><li>本を最初のページから順に撮って、<b>全部選ぶ</b>だけ。撮った順に自動で並べます</li>
+      <li>写真の「問題 5」「解答 5」の番号を読んで、<b>問題・解答用紙・解答に自動で分けます</b></li><li>確認画面で、ちがうところだけタップして直せます（あとからでもOK）</li></ol>
+    <p class="sub" style="margin:10px 0 0;font-size:12px">💡 iPhone の「ファイル」アプリ →「…」→「書類をスキャン」で撮ると、傾きの直った1つのPDFになり、いちばん読み取りやすくなります。</p>
+    <details class="wizmore"><summary>ほかの取り込み方（種類ごとに選ぶ・1ページ1問の本）</summary>
     ${!docId ? `<input class="wizname" id="wizname" placeholder="名前（例：テキスト第3章、予想問題 第1回）" autocomplete="off">` : ''}
-    ${addTo ? '' : '<div class="wseg seg"><button class="on" data-act="wizmode" data-v="one">種類ごとに選ぶ<br><small>おすすめ</small></button><button data-act="wizmode" data-v="bulk">順番に並んだ写真<br><small>問題→解答用紙→解答…</small></button></div>'}
+    ${addTo ? '' : '<div class="wseg seg"><button class="on" data-act="wizmode" data-v="one">種類ごとに選ぶ</button><button data-act="wizmode" data-v="bulk">順番に並んだ写真<br><small>問題→解答用紙→解答…</small></button></div>'}
     <div id="wiz-one">
       <p class="sub" style="margin:0 0 8px">${addTo ? 'この問題に足す写真を、種類ごとに選んでください。' : '<b>1章ぶんの 問題・解答用紙・解答 を、それぞれまとめて</b>選んでください（写真は何枚でも。PDFもOK）。'}</p>
       ${pick('prob', !addTo)}${pick('sheet')}${pick('ans')}
       ${addTo ? '' : `<p class="label" style="margin:12px 0 6px">分け方</p>
-      <div class="seg" style="margin:0"><button class="on" data-act="wizsplit" data-v="set">まるごと1セット<br><small>1ページに何問もある本（おすすめ）</small></button><button data-act="wizsplit" data-v="page">1ページ＝1問に分ける<br><small>1問ずつ別のページの本</small></button></div>
+      <div class="seg" style="margin:0"><button class="on" data-act="wizsplit" data-v="set">まるごと1セット<br><small>1ページに何問もある本</small></button><button data-act="wizsplit" data-v="page">1ページ＝1問に分ける<br><small>1問ずつ別のページの本</small></button></div>
       <p class="sub" style="margin:6px 0 0;font-size:12px">まるごと1セットなら、分ける作業はいりません。写真の「問題 5」「解答 5」のような番号を自動で読み取り、<b>問題番号を選ぶと 問題・解答用紙・解答 がその場所へ移動</b>します。</p>`}
       <button class="btn primary" data-act="wizgo" style="margin-top:12px">${addTo ? '追加する' : '取り込む'}</button>
-      ${addTo ? '' : '<p class="sub" style="margin:8px 0 0;font-size:12px">💡 iPhone の「ファイル」アプリ →「…」→「書類をスキャン」で撮ると、自動で傾きを直したPDFになり、選ぶのも1ファイルで済みます。</p>'}
     </div>
     <div id="wiz-bulk" hidden>
       <p class="sub" style="margin:0 0 8px">写真が<b>「問題 → 解答用紙 → 解答」の順にくり返し</b>並んでいるとき用。選んだ順に、自動で1問ずつに分けます。</p>
       <div class="seg" style="margin-bottom:8px"><button class="on" data-act="wizgroup" data-v="3">3枚で1問<br><small>問題・解答用紙・解答</small></button><button data-act="wizgroup" data-v="2">2枚で1問<br><small>問題・解答</small></button></div>
       <label class="btn filebtn">写真をまとめて選ぶ<input type="file" id="bulkfile" accept="image/*" multiple hidden></label>
       <div id="bulkprev"></div>
-    </div>
+    </div></details>
     <button class="btn ghost" data-act="closeModal" style="margin-top:10px">やめる</button>`);
 }
 function wizSet(role, files){
@@ -3221,7 +3272,7 @@ async function revSave(){
     }catch(e){ console.warn(e); }
     rev = null; closeModal();
     toast(found ? `取り込みました。問題番号を${found}か所見つけました` : n === 1 ? '取り込みました。解いたら ○△× スタンプで採点しよう' : `${n}問取り込みました`);
-    openDoc(d.id, {q:q0, review:found > 0});
+    openDoc(d.id, {q:q0});
   }catch(e){ importError(e); }
 }
 async function wizImport(groups){
@@ -3248,6 +3299,267 @@ async function wizImport(groups){
     toast(w.q != null ? `問${w.q+1}にページを追加しました` : `${groups.length}問取り込みました`);
     openDoc(d.id, {q: w.q != null ? w.q : q0});
   }catch(e){ importError(e); closeModal(); }
+}
+
+/* =========================================================
+   まとめて取り込み：写真を全部いっぺんに選ぶだけ
+   ① 撮った順に並べる（写真に記録された撮影時刻 → ファイル名の番号 → 選んだ順）
+   ② 写真の問題番号を読む
+   ③ 番号が「1」に戻るところを区切りとみて、問題・解答用紙・解答に分ける
+   ④ すぐ保存してから「写真の整理」画面を出す（途中で閉じても、取り込んだ写真は残る）
+   ========================================================= */
+async function photoTime(file){   // JPEG に記録された撮影時刻（なければ null）
+  try{
+    const v = new DataView(await file.slice(0, 131072).arrayBuffer());
+    if(v.getUint16(0) !== 0xFFD8) return null;
+    let p = 2;
+    while(p + 4 < v.byteLength){
+      const mk = v.getUint16(p), len = v.getUint16(p + 2);
+      if((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) return null;
+      if(mk === 0xFFE1 && v.getUint32(p + 4) === 0x45786966){   // "Exif"
+        const t = p + 10, le = v.getUint16(t) === 0x4949, u16 = o => v.getUint16(o, le), u32 = o => v.getUint32(o, le);
+        const tags = o => { const r = {}, n = u16(o); for(let i = 0; i < n; i++) r[u16(o + 2 + i*12)] = o + 2 + i*12; return r; };
+        const str = e => { const n = u32(e + 4), o = n > 4 ? t + u32(e + 8) : e + 8; let s = ''; for(let i = 0; i < n; i++){ const c = v.getUint8(o + i); if(!c) break; s += String.fromCharCode(c); } return s; };
+        const i0 = tags(t + u32(t + 4)); if(!i0[0x8769]) return null;
+        const ex = tags(t + u32(i0[0x8769] + 8)); if(!ex[0x9003]) return null;
+        const s = str(ex[0x9003]); return /^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d/.test(s) && !s.startsWith('0000') ? s + '.' + (ex[0x9291] ? str(ex[0x9291]) : '0') : null;
+      }
+      p += 2 + len;
+    }
+  }catch(e){}
+  return null;
+}
+const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+async function shotOrder(files){   // 撮った順に並べた、もとの番号の列。わからなければ選んだ順
+  const idx = files.map((_, i) => i);
+  if(files.some(isPdf)) return idx;
+  const t = await Promise.all(files.map(photoTime));
+  if(t.every(Boolean) && new Set(t).size > 1) return idx.sort((a, b) => t[a] < t[b] ? -1 : t[a] > t[b] ? 1 : a - b);
+  const nm = files.map(f => /^(.*?)(\d+)\.[^.]+$/.exec(f.name));
+  if(nm.every(Boolean) && new Set(nm.map(m => m[1])).size === 1 && new Set(nm.map(m => m[2])).size === files.length) return idx.sort((a, b) => nm[a][2] - nm[b][2]);
+  return idx;
+}
+// pages：並び順どおりのページ。marks[i]：そのページで見つけた番号の列 → 各ページの種類
+function guessRoles(marks, has){
+  const N = marks.length, all = 'prob', out = new Array(N).fill(all);
+  if(!marks.some(m => m.length)) return {roles: has && !has.anyAns ? out.fill('ans') : out, sure:false};
+  // i ページ目から j ページ目までを「連番」「とびとびの番号」とみたときの無理の大きさ
+  const cost = {};
+  for(const con of [true, false]){ cost[con] = []; for(let i = 0; i <= N; i++) cost[con][i] = seqCosts(marks.slice(i), con); }
+  const C = (i, j, con) => i >= j ? 0 : cost[con][i][j - i];
+  const firstNum = (i, j) => marks.slice(i, j).flat()[0]?.n;
+  const dup = (r, i, j) => { if(!has) return 0; const ns = marks.slice(i, j).flat().map(m => m.n).filter(n => n != null); return ns.length ? 1.5 * ns.filter(n => has[r].has(n)).length / ns.length : 0; };   // 追加するとき：その種類にもうある番号なら、たぶん別の種類
+  let best = Infinity, cut = null;
+  for(const mid of ['sheet', 'ans']){   // 「問題→解答用紙→解答」と「問題→解答→解答用紙」
+    const last = mid === 'sheet' ? 'ans' : 'sheet', cs = {sheet:.5, ans:.4};
+    for(let a = has && has.prob.size ? 0 : 1; a <= N; a++) for(let b = a; b <= N; b++){
+      const c = C(0, a, true) + (b > a ? C(a, b, mid === 'ans') + cs[mid] : 0) + (N > b ? C(b, N, last === 'ans') + cs[last] : 0) + (last === 'sheet' && b > a && N > b ? .3 : 0)
+        + (!has && (mid === 'sheet' ? b > a && b === N : a === b && N > b) ? 1.2 : 0)   // 解答用紙だけで解答がない、はめずらしい
+        + (!has && firstNum(0, a) != null && firstNum(...(mid === 'ans' ? [a, b] : [b, N])) != null && firstNum(0, a) !== firstNum(...(mid === 'ans' ? [a, b] : [b, N])) ? .4 : 0)   // 問題と解答は、同じ番号から始まるはず
+        + dup('prob', 0, a) + dup(mid, a, b) + dup(last, b, N);
+      if(c < best - 1e-6 || (Math.abs(c - best) < 1e-6 && cut && mid === cut.mid && a + b > cut.a + cut.b)){ best = c; cut = {a, b, mid, last}; }
+    }
+  }
+  return {roles: out.map((_, i) => i < cut.a ? 'prob' : i < cut.b ? cut.mid : cut.last), sure:true};
+}
+async function quickImport(files, docId, q){
+  if(!files.length) return;
+  const box = document.querySelector('#modal .sheet');
+  if(box) box.innerHTML = `<h2>⏳ <span id="qiT">準備しています…</span></h2><div class="xpbar" style="margin:10px 0"><span id="qiB" style="width:0"></span></div><p class="sub" style="margin:0">${files.length > 20 ? '枚数が多いので、少し時間がかかります。' : ''}この画面のままお待ちください。</p>`;
+  busy = true;
+  const st = (t, r) => { const a = document.getElementById('qiT'), b = document.getElementById('qiB'); if(a) a.textContent = t; if(b && r != null) b.style.width = Math.round(r*100) + '%'; };
+  try{
+    const ord = await shotOrder(files), pages = []; let bad = 0, err = null;
+    for(const [x, fi] of ord.entries()){
+      const f = files[fi]; st(`写真を読み込み中… ${x + 1}/${files.length}`, x / files.length);
+      try{
+        const ps = isPdf(f) ? await pdfPages(f, t => st(t)) : [await imgPage(f)];
+        for(const p of ps){ st(`問題番号を読み取り中… ${x + 1}/${files.length}`); try{ p.bm = await detectPage(p.blob); }catch(e){ p.bm = []; } pages.push(p); }
+      }catch(e){ console.warn(e); bad++; err = e; }
+    }
+    if(!pages.length) throw err || new Error('empty');
+    st('保存しています…', 1);
+    let d = docId ? toV2(await DB.doc(docId)) : null;
+    if(!d) d = {id:'d'+Date.now(), name:`教科書・問題集 ${new Date().toLocaleDateString('ja-JP', {month:'numeric', day:'numeric'})}`, v:2, pages:[], ans:[], ts:Date.now()};
+    const items = docItems(d), qi = q != null ? q : items.length, it = items[qi];
+        const bm = (await DB.ink(d.id+':bm').catch(() => null)) || {p:{}, a:{}}, th = (await DB.ink(d.id+':th').catch(() => null)) || {}; bm.p = bm.p || {}; bm.a = bm.a || {};
+    const ns = (l, st) => new Set(l.flatMap(i => (st[i] || []).map(m => m.n)));
+    const has = it && (it.prob.length || it.sheet.length || it.ans.length) ? {prob:ns(it.prob, bm.p), sheet:ns(it.sheet, bm.p), ans:ns(it.ans, bm.a), anyAns:it.ans.length > 0} : null;
+    const g = guessRoles(pages.map(p => p.bm), has);
+    pages.forEach((p, x) => { const isA = g.roles[x] === 'ans', list = isA ? d.ans : d.pages, i = list.length;
+      const pg = {blob:p.blob, w:p.w, h:p.h, q:qi}; if(!isA) pg.role = g.roles[x];
+      list.push(pg); (isA ? bm.a : bm.p)[i] = p.bm; th[(isA ? 'a' : 'p') + i] = p.thumb; });
+    solveDoc(d, bm, qi);
+    await saveDoc(d); await DB.putInk(d.id+':bm', bm); await DB.putInk(d.id+':th', th);
+    busy = false; wiz = null; closeModal();
+    await openDoc(d.id, {q:qi});
+    await openOrganizer({fresh:{n:pages.length, bad, sure:g.sure}});
+  }catch(e){ busy = false; importError(e); closeModal(); }
+}
+let busy = false;   // 取り込みの途中は、画面の外をタップしても閉じない
+
+/* ---------- 写真の整理：並び替え・種類の変更・回転・削除（取り込んだあと、いつでも） ----------
+   org.list … いまの並び。k＋i がその写真の保存場所（並び替えても保存場所は変えず、順番 o だけを書きかえるので、書き込みはずれない） */
+let org = null;
+const ROLES = ['prob','sheet','ans'];
+const orgKey = p => p.k + p.i;
+async function openOrganizer(opt = {}){
+  if(!docv) return;
+  const dv = docv, it = dv.items[dv.qi]; if(!it) return;
+  await Promise.all(Object.values(dv.pending).map(f => f()));
+  const th = (await DB.ink(dv.id+':th').catch(() => null)) || {}, list = [];
+  for(const r of ROLES) for(const i of it[r]){ const k = r === 'ans' ? 'a' : 'p', pg = (k === 'a' ? dv.d.ans : dv.d.pages)[i];
+    list.push({k, i, role:r, role0:r, rot:0, del:false, lost:!!pg.lost, th:th[k+i] || null, nums:((k === 'a' ? dv.bm.a : dv.bm.p)[i] || []).map(m => m.n)}); }
+  if(docv !== dv) return;
+  org = {id:dv.id, qi:dv.qi, name:dv.d.name, list, sel:[], span:'rest', hist:[], move:false, fresh:opt.fresh || null, thMap:th};
+  openModal(''); document.querySelector('#modal .sheet').className = 'sheet bmrsheet orgsheet';
+  orgRender();
+  // 前のバージョンで取り込んだ写真には一覧用の小さい画像がないので、ここで作る
+  let made = 0; const me = org;
+  for(const p of list) if(!p.th && !p.lost){ const bl = await pageBlob(dv.id, p.k, p.i); if(org !== me) break;
+    if(bl) try{ const im = await blobImg(bl); p.th = me.thMap[orgKey(p)] = thumbOf(im, im.naturalWidth, im.naturalHeight); made++; const el = document.querySelector(`.orgp[data-k="${orgKey(p)}"] .ph`); if(el) el.innerHTML = `<img src="${p.th}" alt="">`; }catch(e){} }
+  if(made) DB.putInk(dv.id+':th', me.thMap).catch(() => {});
+}
+async function blobImg(bl){ const u = URL.createObjectURL(bl), im = new Image(); im.src = u; try{ await im.decode(); }finally{ URL.revokeObjectURL(u); } return im; }
+const numLabel = ns => { const a = [...new Set(ns)].sort((x, y) => x - y); if(!a.length) return ''; const seq = a.every((n, i) => !i || n === a[i-1] + 1); return a.length > 2 && seq ? `${a[0]}〜${a[a.length-1]}` : a.join('・'); };
+function orgRender(){
+  if(!org) return;
+  const sheet = document.querySelector('#modal .orgsheet'); if(!sheet) return;
+  const o = org, live = o.list.filter(p => !p.del), top = sheet.querySelector('.bmrbody')?.scrollTop || 0, nm = sheet.querySelector('#orgname'); if(nm) o.name = nm.value;
+  const cell = (p, x) => { const s = o.sel.indexOf(orgKey(p));
+    return `<button class="orgp ${s >= 0 ? 'sel' : ''}" data-act="orgsel" data-k="${orgKey(p)}" aria-label="${ROLE[p.role]} ${x + 1}枚目"><span class="ph" style="transform:rotate(${p.rot}deg)">${p.th ? `<img src="${p.th}" alt="">` : p.lost ? '読めない写真' : '…'}</span>
+      <span class="cap"><b>${x + 1}</b>${p.nums.length ? `<small>問題 ${numLabel(p.nums)}</small>` : ''}</span>${s >= 0 ? `<i class="sn">${o.sel.length > 1 ? s + 1 : '✓'}</i>` : ''}</button>`; };
+  const sec = r => { const l = live.filter(p => p.role === r), sug = l.length > 1 && orgSortGain(l);
+    return `<section class="orgs r-${r}"><h3>${ROLE[r]}<span>${l.length ? l.length + '枚' : 'なし'}</span>${sug ? `<button class="mini" data-act="orgsort" data-r="${r}">番号の順に並べる</button>` : ''}</h3>
+      ${l.length || o.move ? `<div class="orgg">${l.map(cell).join('')}${o.move ? `<button class="orgend" data-act="orgend" data-r="${r}">ここへ<br>入れる</button>` : ''}</div>` : `<p class="sub">${r === 'prob' ? '写真がありません' : `${ROLE[r]}の最初の写真をタップして、下の「${ROLE[r]}」を押すと分けられます`}</p>`}</section>`; };
+  const f = o.fresh, nums = live.flatMap(p => p.nums);
+  const lead = !f ? '写真をタップして選ぶと、<b>種類の変更・並び替え・回転・削除</b>ができます。書き込みはそのまま残ります。'
+    : (f.sure ? `<b>${f.n}枚</b>を取り込み、写真の番号（問題 ${numLabel(nums)}）から自動で分けました。<b>合っていれば、そのまま「完了」</b>。あとからでも直せます。`
+      : `<b>${f.n}枚</b>を取り込みました。写真から問題番号が見つからなかったので、まだ分けていません。<b>解答用紙・解答の「最初の1枚」をタップ</b>して、下のボタンで種類を選んでください（つづきの写真もまとめて変わります）。`)
+      + (f.bad ? `<br><b class="r-bad">⚠ ${f.bad}枚は読み込めませんでした。</b>スクリーンショットか、JPEG・PDFにして選び直してください。` : '');
+  const one = o.sel.length === 1, sp = one ? o.list.find(p => orgKey(p) === o.sel[0]) : null;
+  const bar = o.move ? `<p class="center" style="margin:4px 0 8px;font-weight:700">どの写真の前に入れますか？ 写真をタップ</p><button class="btn ghost" data-act="orgmove">やめる</button>`
+    : o.sel.length ? `<div class="orgk"><span>種類</span>${ROLES.map(r => `<button class="tool rk-${r} ${sp && sp.role === r ? 'on' : ''}" data-act="orgrole" data-r="${r}">${ROLE[r]}</button>`).join('')}</div>
+      ${one ? `<label class="orgspan"><input type="checkbox" id="orgspan" ${o.span === 'rest' ? 'checked' : ''}> 種類を変えるとき、つづきの写真もまとめて変える</label>` : `<p class="sub center" style="margin:4px 0">${o.sel.length}枚を選択中（「移動」すると、タップした順に並びます）</p>`}
+      <div class="orgt"><button class="tool" data-act="orgstep" data-v="-1" aria-label="1つ前へ">◀</button><button class="tool" data-act="orgstep" data-v="1" aria-label="1つ後ろへ">▶</button><button class="tool" data-act="orgmove">📍 移動</button><button class="tool" data-act="orgrot">⟳ 回転</button>${one ? '<button class="tool" data-act="orgzoom">🔍 拡大</button>' : ''}<button class="tool del" data-act="orgdel">🗑 削除</button></div>
+      <div class="actions"><button class="btn ghost" data-act="orgundo" ${o.hist.length ? '' : 'disabled'}>↶ 戻す</button><button class="btn ghost" data-act="orgclear">選択をやめる</button><button class="btn primary" data-act="orgdone">完了</button></div>`
+    : `<div class="actions">${o.hist.length ? '<button class="btn ghost" data-act="orgundo">↶ 戻す</button>' : ''}${f && o.hist.length === 0 ? '' : '<button class="btn ghost" data-act="orgcancel">変更をやめる</button>'}<button class="btn primary" data-act="orgdone">完了</button></div>`;
+  sheet.innerHTML = `<div class="bmrbody"><h2>🗂 写真の整理</h2><input class="wizname" id="orgname" value="${esc(o.name)}" aria-label="名前" placeholder="名前（例：テキスト第3章）" autocomplete="off">
+    <p class="sub" style="margin:0 0 6px">${lead}</p>${ROLES.map(sec).join('')}</div><div class="bmpad">${bar}</div>`;
+  sheet.querySelector('.bmrbody').scrollTop = top;
+}
+function orgPush(){ org.hist.push(JSON.stringify(org.list.map(({k, i, role, rot, del}) => ({k, i, role, rot, del})))); if(org.hist.length > 50) org.hist.shift(); }
+function orgUndo(){
+  const h = org && org.hist.pop(); if(!h) return;
+  const by = new Map(org.list.map(p => [orgKey(p), p]));
+  org.list = JSON.parse(h).map(s => Object.assign(by.get(orgKey(s)), s)); org.sel = org.sel.filter(k => !by.get(k).del); org.move = false; orgRender();
+}
+const orgSel = () => org.sel.map(k => org.list.find(p => orgKey(p) === k)).filter(p => p && !p.del);
+const orgGroup = () => { org.list = ROLES.flatMap(r => org.list.filter(p => p.role === r)); };
+function orgRole(r){
+  let ps = org.list.filter(p => org.sel.includes(orgKey(p))); if(!ps.length) return;
+  const from = ps[0].role, to = ROLES.indexOf(r);
+  if(ps.length === 1){
+    if(from === r) return;
+    if(org.span === 'rest'){   // 後ろの種類へ：この写真から後ろ全部／前の種類へ：ここまで全部
+      const l = org.list.filter(p => p.role === from && !p.del), x = l.indexOf(ps[0]);
+      ps = to > ROLES.indexOf(from) ? l.slice(x) : l.slice(0, x + 1);
+    }
+  }
+  orgPush();
+  // 並びがくずれないように、後ろの種類へは先頭に、前の種類へは末尾に入れる
+  const fwd = ps.filter(p => ROLES.indexOf(p.role) < to), back = ps.filter(p => ROLES.indexOf(p.role) > to), mv = new Set([...fwd, ...back]);
+  const rest = org.list.filter(p => !mv.has(p)); mv.forEach(p => p.role = r);
+  org.list = ROLES.flatMap(q => q === r ? [...fwd, ...rest.filter(p => p.role === r), ...back] : rest.filter(p => p.role === q));
+  org.sel = []; orgRender(); toast(`${mv.size}枚を「${ROLE[r]}」にしました`);
+}
+function orgInsert(r, before){   // 選んだ写真を、r の種類の before の前（なければ最後）へ、タップした順で入れる
+  const ps = orgSel(); if(!ps.length || ps.includes(before)) return;
+  orgPush(); ps.forEach(p => p.role = r);
+  const rest = org.list.filter(p => !ps.includes(p)), at = before ? rest.indexOf(before) : rest.length;
+  org.list = [...rest.slice(0, at), ...ps, ...rest.slice(at)]; orgGroup();
+  org.move = false; org.sel = []; orgRender();
+}
+function orgStep(v){
+  const ps = org.list.filter(p => org.sel.includes(orgKey(p)) && !p.del); if(!ps.length) return;
+  const r = ps[0].role; if(ps.some(p => p.role !== r)){ toast('ちがう種類の写真はいっしょに動かせません'); return; }
+  const l = org.list.filter(p => p.role === r && !p.del), nb = v < 0 ? l[l.indexOf(ps[0]) - 1] : l[l.indexOf(ps[ps.length-1]) + 1];
+  if(!nb){ toast(v < 0 ? 'いちばん前です' : 'いちばん後ろです'); return; }
+  orgPush();
+  const rest = org.list.filter(p => !ps.includes(p)), at = rest.indexOf(nb) + (v < 0 ? 0 : 1);
+  org.list = [...rest.slice(0, at), ...ps, ...rest.slice(at)]; orgRender();
+}
+// 番号の順に並べたほうが自然か（1か所の読み違いくらいでは提案しない）
+function orgSorted(l){ let last = -1; return l.map((p, x) => { const n = p.nums.length ? Math.min(...p.nums) : last; last = n; return {p, n, x}; }).sort((a, b) => a.n - b.n || a.x - b.x).map(v => v.p); }
+function orgSortGain(l){
+  const c = a => { let last = -1, bad = 0; a.forEach(p => p.nums.forEach(n => { if(n <= last) bad++; last = n; })); return bad; };
+  const s = orgSorted(l); return s.some((p, i) => p !== l[i]) && c(l) > 0 && c(s) === 0;
+}
+async function orgZoom(){
+  const p = orgSel()[0]; if(!p) return;
+  const bl = await pageBlob(org.id, p.k, p.i); if(!bl){ toast('この写真は読めません'); return; }
+  const u = URL.createObjectURL(bl), el = document.createElement('button');
+  el.className = 'zoomview'; el.setAttribute('aria-label', '閉じる'); el.innerHTML = `<img src="${u}" alt="" style="transform:rotate(${p.rot}deg)${p.rot % 180 ? ' scale(.75)' : ''}"><span>タップで閉じる</span>`;
+  el.onclick = () => { URL.revokeObjectURL(u); el.remove(); }; document.body.appendChild(el);
+}
+async function orgRot(){
+  const ps = orgSel(), ok = [];
+  for(const p of ps){ const ink = p.k === 'p' ? await DB.ink(org.id+':'+p.i).catch(() => null) : null; if(!(ink && ink.length)) ok.push(p); }
+  if(!org) return;
+  if(ok.length < ps.length) toast('書き込みがある写真は回転できません（書き込みの位置がずれるため）');
+  if(!ok.length) return;
+  orgPush(); ok.forEach(p => p.rot = (p.rot + 90) % 360); orgRender();
+}
+function orgDel(){
+  const ps = orgSel(); if(!ps.length) return;
+  orgPush(); ps.forEach(p => p.del = true); org.sel = []; orgRender(); toast(`${ps.length}枚を消しました（「完了」までは ↶ で戻せます）`);
+}
+async function rotateBlob(bl, deg){
+  const im = await blobImg(bl), w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'), sw = deg % 180 !== 0;
+  c.width = sw ? h : w; c.height = sw ? w : h; const x = c.getContext('2d');
+  x.translate(c.width/2, c.height/2); x.rotate(deg*Math.PI/180); x.drawImage(im, -w/2, -h/2);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88)), o = {blob, w:c.width, h:c.height, thumb:thumbOf(c, c.width, c.height)}; c.width = c.height = 0; return o;
+}
+async function orgDone(){
+  const o = org; if(!o || busy) return;
+  o.name = (document.getElementById('orgname')?.value || '').trim() || o.name;
+  const gone = o.list.filter(p => p.del);
+  if(gone.length && !confirm(`${gone.length}枚の写真を削除します。書き込みも消え、元に戻せません。よろしいですか？`)) return;
+  busy = true;
+  try{
+    const id = o.id, d = toV2(await DB.doc(id)), bm = (await DB.ink(id+':bm').catch(() => null)) || {p:{}, a:{}}, marks = await docMarks(id), th = o.thMap;
+    bm.p = bm.p || {}; bm.a = bm.a || {}; d.ans = d.ans || []; d.name = o.name; marks.st = marks.st || {};
+    const rec = k => k === 'a' ? d.ans : d.pages, store = k => k === 'a' ? bm.a : bm.p, drop = [];
+    for(const p of gone){ const pg = rec(p.k)[p.i]; pg.del = true; delete pg.lost; delete pg.mv; store(p.k)[p.i] = []; delete th[orgKey(p)]; drop.push([p.k, p.i]);
+      if(p.k === 'p'){ await DB.putInk(id+':'+p.i, []); delete marks.st[p.i]; } }
+    let ord = 0;
+    for(const p of o.list){
+      if(p.del) continue;
+      let pg = rec(p.k)[p.i];
+      if(p.rot && !pg.lost){ const bl = await pageBlob(id, p.k, p.i);
+        if(bl){ const r = await rotateBlob(bl, p.rot); await DB.putImg(imgKey(id, p.k, p.i), {b:await r.blob.arrayBuffer(), t:'image/jpeg'}); pg.w = r.w; pg.h = r.h; th[orgKey(p)] = r.thumb; try{ store(p.k)[p.i] = await detectPage(r.blob); }catch(e){} } }
+      const k2 = p.role === 'ans' ? 'a' : 'p';
+      if(k2 !== p.k){   // 問題・解答用紙 ⇔ 解答：保存場所がちがうので、写真と番号を移す（書き込みは元の場所に残し、戻したときに復活させる）
+        const img = await DB.img(imgKey(id, p.k, p.i)); let j;
+        if(k2 === 'p' && pg.from != null && d.pages[pg.from] && d.pages[pg.from].mv){ j = pg.from; const old = d.pages[j]; delete old.del; delete old.mv; Object.assign(old, {w:pg.w, h:pg.h});
+          const c = stampCount(await DB.ink(id+':'+j).catch(() => null)); if(c) marks.st[j] = c; }
+        else { j = rec(k2).length; rec(k2).push({w:pg.w, h:pg.h, q:o.qi}); if(k2 === 'a') d.ans[j].from = p.i; }
+        const np = rec(k2)[j]; if(pg.lost) np.lost = true;
+        if(img) await DB.putImg(imgKey(id, k2, j), img);
+        store(k2)[j] = store(p.k)[p.i] || []; store(p.k)[p.i] = []; th[k2+j] = th[orgKey(p)]; delete th[orgKey(p)];
+        pg.del = true; if(p.k === 'p') pg.mv = true; delete pg.lost; if(p.k === 'p') delete marks.st[p.i];
+        drop.push([p.k, p.i]); pg = np;
+      }
+      if(k2 === 'p') pg.role = p.role;
+      pg.o = ord++;
+    }
+    solveDoc(d, bm, o.qi, true);
+    await DB.putDoc(d); await DB.putInk(id+':bm', bm); await DB.putInk(id+':marks', marks); await DB.putInk(id+':th', th);
+    for(const [k, i] of drop) await DB.delImg(imgKey(id, k, i));   // 元の写真を消すのは、新しい並びを保存し終えてから
+    busy = false; org = null; closeModal();
+    await openDoc(id, {q:o.qi});
+    const n = bmNumbers(); toast(n.length ? `保存しました。上の「問題 ${numLabel(n)}」から番号で移動できます` : '保存しました');
+  }catch(e){ console.warn(e); busy = false; toast('保存できませんでした（容量不足の可能性）。もう一度「完了」を押してください'); }
 }
 
 /* ---------- 問題セットを解く画面（1問ずつ） ---------- */
@@ -3318,15 +3630,17 @@ async function openDoc(id, opt = {}){
       <div class="extools">${inkBarHTML('doc', true)}<button class="tool fingerbtn ${S.set.finger?'on':''}" data-act="finger" aria-label="指でも書く">✋<span class="lb"> 指で書く</span></button></div></div>
     <div id="docq"></div>
     <div class="docadd">
-      <button class="btn" data-act="wizadd">＋ この問題にページを追加</button>
-      <button class="btn" data-act="wiznew">＋ 次の問題を取り込む</button>
-      <button class="btn" data-act="pgdelmode" style="grid-column:1 / -1">🗑 まちがえて取り込んだ写真を削除</button>
+      <button class="btn" data-act="organize" style="grid-column:1 / -1">🗂 写真の整理（並び替え・種類の変更・回転・削除）</button>
+      <button class="btn" data-act="wizadd">＋ 写真を追加</button>
+      <button class="btn" data-act="wiznew">＋ 別の章を取り込む</button>
     </div>
     <p class="note">書き込みと○△×は自動で保存されます</p>`;
-  const qi = Math.min(Math.max(opt.q || 0, 0), docv.items.length - 1);
+  const pos = opt.q == null ? await DB.ink(id+':pos').catch(() => null) : null;   // 番号を指定せずに開いたら、前回の続きから
+  if(!docv || docv.id !== id) return;
+  const qi = Math.min(Math.max(opt.q ?? pos?.q ?? 0, 0), docv.items.length - 1);
+  if(pos && pos.n != null) docv.bmCur = pos.n;
   showDocQ(qi);
   if(opt.answers) showAnswers();
-  if(opt.review && (bmSuspects().size || bmGapCount())){ bmr = null; bmReview(); }
   if(opt.edit){ bmToggle(true); if(opt.tab) openPad(opt.tab); }
 }
 function qLabel(i){ const m = docv.marks[i]; return `問${i+1}${m ? ' ' + MK[m.v].t : ''}`; }
@@ -3364,7 +3678,7 @@ async function loadPageImg(img){
 }
 function updateStampSum(){
   const el = document.getElementById('stsum'); if(!el || !docv) return;
-  const t = stampTotals(docv.marks);
+  const t = stampTotals(docv.marks); el.parentElement.classList.toggle('nostamp', !(t.s + t.x));
   el.innerHTML = t.o + t.s + t.x ? stampHTML(t) : '<span class="sub">○△×スタンプで採点</span>';
 }
 function docNextBad(){
@@ -3392,7 +3706,7 @@ function showDocQ(qi){
   document.getElementById('docq').innerHTML = `${anyLost ? `<div class="card lostbar"><b>⚠️ 読めなくなっている写真があります</b>
       <p class="sub" id="lostmsg" style="margin:4px 0 8px">以前の保存方法の不具合で、アプリを開き直したときに写真が読めなくなっていました（今は直っています）。<b>同じ写真を、同じ順番で選び直す</b>と、書き込みと問題番号はそのまま使えます。</p>
       <div class="lostbtns">${['prob','sheet','ans'].filter(lostN).map(k => `<label class="btn">${ROLE[k]}の写真を入れ直す<small>読めない${lostN(k)}枚ぶん、または全${it[k].length}枚</small><input type="file" class="refill" data-kind="${k}" accept="application/pdf,image/*" multiple hidden></label>`).join('')}</div></div>` : ''}<div id="notebox"></div>
-    ${hasSheet ? `<div class="qbar"><span class="tag">解答用紙</span><button class="mini" data-act="docprob">📄 問題を横に表示</button></div>` : (it.prob.length ? '' : '<p class="sub">この問題には写真がありません。「＋ この問題にページを追加」から追加してください。</p>')}
+    ${hasSheet ? `<div class="qbar"><span class="tag">解答用紙</span><button class="mini" data-act="docprob">📄 問題を横に表示</button></div>` : (it.prob.length ? '' : '<p class="sub">この問題には写真がありません。「＋ 写真を追加」から追加してください。</p>')}
     <div class="docpages">${main.map(i => pageHTML(i, hasSheet ? '解答用紙' : '問題')).join('')}</div>
     <div class="pgfoot"><span class="pgno">問${qi+1} / ${n}</span>
       <span class="pmk">${['o','s','x'].map(v => `<button class="pmb ${v} ${m && m.v===v?'on':''}" data-act="pmark" data-v="${v}" aria-label="${MK[v].n}">${MK[v].t}</button>`).join('')}</span>
@@ -3423,7 +3737,7 @@ function showDocQ(qi){
   window.scrollTo({top:0});
   renderBm();
   const nums = bmNumbers();
-  if(nums.length) goBm(nums.includes(docv.bmCur) ? docv.bmCur : nums[0], false);
+  if(nums.length) goBm(nums.includes(docv.bmCur) ? docv.bmCur : nums[0], false); else savePos();
 }
 function openPadIfWide(tab){
   if(S.set.padEx || IS_WIDE_NOW()) openPad(tab); else setPadTab(tab);
@@ -3601,34 +3915,73 @@ async function detectPage(blob){
       if(!r) m.u = true; else if(r.gap < 0.05) m.lo = true;
       return m; });
 }
-function fixSeq(list, consecutive){   // 読めなかった番号は前後から推測。順番がおかしいものは「？」つきにする。利用者が確かめた番号（c）は変えない
+/* 見出しの番号の列を、全体として いちばん無理のない並びに直す。
+   1文字ずつの読み違いは避けられないので、「問題も解答も 1, 2, 3… と続く」ことを使って決める（動的計画法）。
+   consecutive … 問題・解答（ふつう連番）／false … 解答用紙（番号がとぶことがある） */
+const SEQ_MAX = 320, SEQ_BACK = 3, SEQ_BACK_PAGE = 1.2;   // 番号が戻る無理：同じページの中ではまず起きないが、ページの境目では写真の順番ちがいで起きる
+const seqJump = con => con ? .9 : .15;
+function seqEmit(m, v){ if(m.c) return m.n === v ? 0 : 1000; if(m.n == null) return .6; return v === m.n ? 0 : v === m.alt ? .35 : m.lo ? .8 : 1; }
+function seqStep(prev, m, con, top, from){   // prev[v] … 直前の番号が v のときの最小の無理。from を渡すと、どこから来たかを記録
+  const cur = new Float64Array(SEQ_MAX), J = seqJump(con); let mn = Infinity, mi = 0, all = Infinity, ai = 0;
+  for(let v = 1; v < SEQ_MAX; v++) if(prev[v] < all){ all = prev[v]; ai = v; }
+  cur[0] = Infinity;
+  for(let v = 1; v < SEQ_MAX; v++){
+    if(v > 2 && prev[v-2] < mn){ mn = prev[v-2]; mi = v - 2; }
+    let b = all + (top ? SEQ_BACK_PAGE : SEQ_BACK), f = ai;        // 番号が戻る
+    if(mn + J < b){ b = mn + J; f = mi; }                          // 番号がとぶ
+    if(v > 1 && prev[v-1] < b){ b = prev[v-1]; f = v - 1; }        // 次の番号
+    cur[v] = b + seqEmit(m, v); if(from) from[v] = f;
+  }
+  return cur;
+}
+const seqStart = m => { const c = new Float64Array(SEQ_MAX); c[0] = Infinity; for(let v = 1; v < SEQ_MAX; v++) c[v] = seqEmit(m, v); return c; };
+function seqCosts(pages, con){   // 先頭から j ページぶんの番号を1続きとみたときの、無理の大きさ（j = 0〜）
+  const out = [0]; let c = null;
+  for(const ms of pages){ for(const [x, m] of ms.entries()) c = c ? seqStep(c, m, con, x === 0) : seqStart(m); out.push(c ? Math.min(...c.subarray(1)) : 0); }
+  return out;
+}
+function fixSeq(list, consecutive, tops = []){   // tops[i] … そのページの最初の番号か。利用者が確かめた番号（c）は変えない
+  if(!list.length) return;
+  const back = []; let c = seqStart(list[0]);
+  for(let i = 1; i < list.length; i++){ const f = back[i] = new Int16Array(SEQ_MAX); c = seqStep(c, list[i], consecutive, tops[i], f); }
+  let v = 1; for(let x = 2; x < SEQ_MAX; x++) if(c[x] < c[v]) v = x;
+  const val = []; for(let i = list.length - 1; i >= 0; i--){ val[i] = v; if(i) v = back[i][v]; }
+  const hit = list.map((m, i) => m.c || m.n === val[i]);
+  const chain = (i, s) => { for(let j = i; list[j + s]; j += s){ if(val[j + s] !== val[j] + s) return false; if(hit[j + s]) return true; } return false; };   // 連番のまま、読めた番号につながるか
   list.forEach((m, i) => {
-    const prev = i ? list[i-1].n : null, nx = list.slice(i+1).find(v => v.n != null), next = nx ? nx.n : null;
-    if(m.c){ delete m.alt; return; }
-    delete m.u;
-    if(prev != null && next === prev + 2 && m.n !== prev + 1){ m.n = prev + 1; }   // 前後が 4 と 6 なら、間は 5 しかない
-    else if(!consecutive && m.n != null && m.alt != null && prev != null && m.n <= prev && m.alt > prev && (next == null || m.alt < next)) m.n = m.alt;   // 解答用紙：順番が合うのは第2候補だけ
-    else if(consecutive && m.n != null && m.alt != null && (prev != null ? m.n !== prev + 1 && m.alt === prev + 1 : next != null && m.n !== next - 1 && m.alt === next - 1)) m.n = m.alt;   // 第2候補なら連番になる
-    else if(m.n == null){ m.n = prev != null ? prev + 1 : next != null ? Math.max(1, next - 1) : 1; m.u = true; }
-    else if(prev != null && m.n <= prev) m.u = true;
+    const L = chain(i, -1), R = chain(i, 1);
+    if(!m.c){
+      const first = m.n; m.n = val[i];
+      if(hit[i]){ delete m.u; if(L || R) delete m.lo; }
+      else { delete m.lo; if(consecutive ? (L && R) || ((L || R) && first == null) : L && R) delete m.u; else m.u = true; }
+    }
     delete m.alt;
   });
+}
+const byOrder = list => (list || []).map((p, i) => [p, i]).sort((a, b) => (a[0].q ?? -1) - (b[0].q ?? -1) || (a[0].o ?? 1e6 + a[1]) - (b[0].o ?? 1e6 + b[1]));
+const rawRead = m => { if(m.c || !m.g || !m.g.length) return; const r = classifyGlyphs(m.g.map(s2g)); m.n = r ? r.n : null; m.alt = r ? r.alt : null; delete m.u; delete m.lo; if(r && r.gap < 0.05) m.lo = true; };
+// 1セットぶんの番号を、いまの並びと種類で決め直す（reread … 数字の形から読み直してから）
+function solveDoc(d, bm, qi, reread){
+  const run = (list, store, con) => { const ms = list.filter(v => !v[0].del && (v[0].q === qi || v[0].q == null)).flatMap(v => (store[v[1]] || []).sort((a, b) => a.y - b.y).map((m, x) => [m, x === 0])); if(reread) ms.forEach(v => rawRead(v[0])); fixSeq(ms.map(v => v[0]), con, ms.map(v => v[1])); };
+  const P = byOrder(d.pages);
+  run(P.filter(v => v[0].role !== 'sheet'), bm.p, true); run(P.filter(v => v[0].role === 'sheet'), bm.p, false); run(byOrder(d.ans), bm.a, true);
 }
 // まだ調べていないページから番号を探して bm に足す
 async function detectDoc(d, bm, prog){
   bm = bm || {p:{}, a:{}}; bm.p = bm.p || {}; bm.a = bm.a || {};
-  const jobs = [['prob', d.pages.map((p, i) => [p, i]).filter(v => v[0].role !== 'sheet'), bm.p], ['sheet', d.pages.map((p, i) => [p, i]).filter(v => v[0].role === 'sheet'), bm.p], ['ans', (d.ans || []).map((p, i) => [p, i]), bm.a]];
+  const P = byOrder(d.pages);   // 並び替えたあとの順番で見る
+  const jobs = [['prob', P.filter(v => v[0].role !== 'sheet'), bm.p], ['sheet', P.filter(v => v[0].role === 'sheet'), bm.p], ['ans', byOrder(d.ans), bm.a]];
   const total = jobs.reduce((a, j) => a + j[1].filter(v => !j[2][v[1]]).length, 0); let done = 0, found = 0;
   for(const [pane, list, store] of jobs){
-    const fresh = [];
+    const fresh = [], tops = [];
     for(const [pg, i] of list){
       if(pg.del){ store[i] = []; continue; }
       if(store[i]) continue;
       prog && prog(`問題番号を探しています… ${++done}/${total}ページ`);
       try{ const bl = await pageBlob(d.id, pane === 'ans' ? 'a' : 'p', i); store[i] = bl ? await detectPage(bl) : []; }catch(e){ store[i] = []; }
-      fresh.push(...store[i]);
+      store[i].forEach((m, x) => { fresh.push(m); tops.push(x === 0); });
     }
-    fixSeq(fresh, pane !== 'sheet'); found += fresh.length;
+    fixSeq(fresh, pane !== 'sheet', tops); found += fresh.length;
   }
   return {bm, found};
 }
@@ -3698,9 +4051,10 @@ function showNote(n){
     <div class="pgwrap"><div class="inkwrap pg note" data-i="${i}" style="aspect-ratio:1000/620"></div></div>`;
   inkPage(i, box.querySelector('.pg')).wake(); docv.noteIdx = i;
 }
+function savePos(){ if(docv) DB.putInk(docv.id+':pos', {q:docv.qi, n:docv.bmCur ?? null}).catch(() => {}); }   // 次に開いたとき、続きから
 function goBm(n, smooth = true){
   if(!docv) return;
-  docv.bmCur = n;
+  docv.bmCur = n; savePos();
   const sel = document.getElementById('bmsel'); if(sel) sel.value = n;
   const hasSheet = docv.items[docv.qi].sheet.length > 0, b = document.body.classList;
   if(b.contains('pad-ans')) hasSheet ? setPadTab('prob') : setPadTab('memo');   // 次の問題の解答が見えてしまわないように
@@ -3834,9 +4188,9 @@ function bmSuspects(){   // どれが「あやしい」か：自信なし／順�
 // 覚えた数字の形で、まだ確かめていない番号を読み直す
 function bmReread(){
   for(const pane of ['prob','sheet','ans']){
-    const list = bmPane(pane).map(v => v.m);
-    list.forEach(m => { if(m.c || !m.g || !m.g.length) return; const r = classifyGlyphs(m.g.map(s2g)); m.n = r ? r.n : null; m.alt = r ? r.alt : null; delete m.lo; if(r && r.gap < 0.05) m.lo = true; });
-    fixSeq(list, pane !== 'sheet');
+    const vs = bmPane(pane), list = vs.map(v => v.m);
+    list.forEach(rawRead);
+    fixSeq(list, pane !== 'sheet', vs.map((v, i) => !i || vs[i-1].i !== v.i));
   }
 }
 function bmReview(){
@@ -3862,7 +4216,7 @@ function bmrRender(){
     const l = shown.filter(v => v.pane === pane), g = gaps[pane], soft = pane === 'sheet';
     const gapHTML = g.length ? `<div class="gapbox ${soft ? 'soft' : ''}"><span>${soft ? '解答用紙が見つかっていない問題（ノートで解く問題ならこのままでOK）' : '⚠️ 抜けている番号'}　<small>タップ → 写真の見出しをタップして追加</small></span>
       <div class="gapchips">${g.map(n => `<button class="gapchip" data-act="bmradd" data-pane="${pane}" data-n="${n}">＋ ${n}</button>`).join('')}</div></div>` : (soft ? '' : '<p class="sub" style="margin:0 0 6px;font-size:12px">✓ 番号の抜けはありません</p>');
-    return `<p class="label" style="margin:14px 0 6px">${ROLE[pane]}（${all.filter(v => v.pane === pane).length}か所${g.length && !soft ? `・<b class="r-bad">抜け ${g.length}</b>` : ''}）</p>${gapHTML}${l.length ? `<div class="bmgrid">${l.map(card).join('')}</div>` : ''}`; };
+    return `<p class="label" style="margin:14px 0 6px">${ROLE[pane]}（${all.filter(v => v.pane === pane).length}か所${g.length && !soft ? `・<b class="r-bad">抜け ${g.length}</b>` : ''}）${!soft && all.some(v => v.pane === pane) ? ` <button class="mini" data-act="bmrenum" data-pane="${pane}">続き番号で付け直す</button>` : ''}</p>${gapHTML}${l.length ? `<div class="bmgrid">${l.map(card).join('')}</div>` : ''}`; };
   const box = document.querySelector('#modal') ; let sheet = box.querySelector('.sheet');
   if(!sheet || !sheet.classList.contains('bmrsheet')){ box.innerHTML = '<div class="sheet bmrsheet"></div>'; sheet = box.querySelector('.sheet'); }
   const top = sheet.querySelector('.bmrbody')?.scrollTop || 0;
@@ -3874,9 +4228,16 @@ function bmrRender(){
       : (!shown.length ? `<p class="center" style="margin:14px 0 4px;font-weight:700">あやしい番号はありません${bmGapCount() ? '' : ' 🎉'}<br><span class="sub" style="font-weight:400">念のため「すべて」でも確認できます</span></p>` : '') + ['prob','sheet','ans'].map(sec).join('')}
     </div>
     <div class="bmpad">${bmr.sel ? `<div class="bmkeys">${[1,2,3,4,5,6,7,8,9,0].map(d => `<button class="ck" data-act="bmrkey" data-k="${d}">${d}</button>`).join('')}<button class="ck fn" data-act="bmrkey" data-k="←">←</button><button class="ck fn cl" data-act="bmrkey" data-k="del">番号を消す</button><button class="ck eq" data-act="bmrkey" data-k="ok">${bmr.buf ? '決定 →' : '合っている →'}</button></div>` : '<p class="sub center" style="margin:6px 0">直したい番号をタップしてください</p>'}
-      <div class="actions" style="margin-top:8px"><button class="btn ghost" data-act="bmrpage">ページ上で追加・写真の削除</button><button class="btn ghost" data-act="bmauto">読み取り直す</button><button class="btn primary" data-act="bmrclose">完了</button></div></div>`;
+      <div class="actions" style="margin-top:8px"><button class="btn ghost" data-act="bmrpage">ページ上で番号を追加</button><button class="btn ghost" data-act="bmauto">読み取り直す</button><button class="btn primary" data-act="bmrclose">完了</button></div></div>`;
   sheet.querySelector('.bmrbody').scrollTop = top;
   sheet.querySelector('.bmc.sel')?.scrollIntoView({block:'nearest'});
+}
+function bmRenum(pane){   // 上から順に 1, 2, 3… と付け直す（読み取りがほとんど外れたとき用）
+  if(!docv) return; const list = bmPane(pane); if(!list.length) return;
+  const v = prompt(`${ROLE[pane]}の番号を、上から順に続き番号で付け直します。\nいちばん最初の問題は何番ですか？`, list[0].m.n); if(v == null) return;
+  const n0 = parseInt(toNum(v), 10); if(!(n0 >= 1)) return;
+  list.forEach((x, i) => { x.m.n = n0 + i; x.m.c = true; delete x.m.u; delete x.m.lo; });
+  if(bmr){ bmr.sel = null; bmr.buf = ''; } saveBm(); bmrRender(); toast(`${n0}〜${n0 + list.length - 1} を付けました`);
 }
 function bmrGet(id){ const [k, i, x] = id.split(':'), list = (k === 'a' ? docv.bm.a : docv.bm.p)[+i]; return {list, x:+x, m:list && list[+x]}; }
 function bmrCommit(){   // 入力中の数字を確定。その番号から数字の形を覚えて、ほかを読み直す
@@ -3928,7 +4289,7 @@ async function buildSetFile(id){
   const noteIdx = bm ? [...new Set([...Object.values(bm.p || {}), ...Object.values(bm.a || {})].flat().map(m => NOTE0 + m.n))] : [];
   for(const i of [...d.pages.keys(), ...noteIdx]){ const st = await DB.ink(id+':'+i).catch(() => null); if(st && st.length) ink[i] = st; }
   const empty = new Blob([]), pb = await Promise.all(d.pages.map((p, i) => p.del ? null : pageBlob(id, 'p', i))), ab = await Promise.all((d.ans || []).map((p, i) => p.del ? null : pageBlob(id, 'a', i)));
-  const meta = (pg, bl) => ({w:pg.w, h:pg.h, q:pg.q, role:pg.role, size:bl ? bl.size : 0, type:(bl && bl.type) || 'image/jpeg', del:pg.del || undefined, lost:(!bl && !pg.del) || undefined});
+  const meta = (pg, bl) => ({w:pg.w, h:pg.h, q:pg.q, role:pg.role, o:pg.o, size:bl ? bl.size : 0, type:(bl && bl.type) || 'image/jpeg', del:pg.del || undefined, lost:(!bl && !pg.del) || undefined});
   const head = new TextEncoder().encode(JSON.stringify({v:1, name:d.name, ts:d.ts, pages:d.pages.map((p, i) => meta(p, pb[i])), ans:(d.ans || []).map((p, i) => meta(p, ab[i])), marks, ink, bm}));
   const len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, head.length, true);
   const blob = new Blob([SET_MAGIC, len, head, ...pb.map(x => x || empty), ...ab.map(x => x || empty)], {type:'application/octet-stream'});
@@ -3960,7 +4321,7 @@ async function importSetFile(file){
     if(h.v !== 1 || !Array.isArray(h.pages)) throw new Error('format');
     let off = 12 + hl;
     const take = async m => { const b = new Blob([await file.slice(off, off + m.size).arrayBuffer()], {type:m.type || 'image/jpeg'}); off += m.size;
-      if(b.size !== m.size) throw new Error('format'); const pg = {blob:b, w:m.w, h:m.h, q:m.q, role:m.role}; if(m.del) pg.del = true; if(m.lost) pg.lost = true; return pg; };
+      if(b.size !== m.size) throw new Error('format'); const pg = {blob:b, w:m.w, h:m.h, q:m.q, role:m.role}; if(m.del) pg.del = true; if(m.lost) pg.lost = true; if(typeof m.o === 'number') pg.o = m.o; return pg; };
     const pages = []; for(const m of h.pages) pages.push(await take(m));
     const ans = []; for(const m of (h.ans || [])){ const pg = await take(m); delete pg.role; ans.push(pg); }
     const id = 'd' + Date.now();
@@ -4116,7 +4477,7 @@ function renderSettings(){
       <ol class="help">
         <li><b>📝 問題を解く</b>：Apple Pencil で問題用紙に計算を書き込み、解答欄に直接答えを書いて採点します。「⌨️ 入力」にすると数字を入力して自動採点</li>
         <li><b>⏱ 模擬試験</b>：90分・100点で第1〜5問を通しで解き、70点の合格ラインを判定。途中で閉じても再開できます</li>
-        <li><b>📷 教科書・過去問</b>：問題・解答用紙・解答の写真を章ごとにまとめて取り込み、書き込んで解けます。問題番号は写真から自動で読み取り、番号を選ぶと問題・解答用紙・解答がそろって移動します（「🔖 番号」のチェック画面で、あやしい番号だけをまとめて直せます。直すたびに数字の形を覚えます）。○△×のスタンプで採点し、「次の×△」で解き直し</li>
+        <li><b>📷 教科書・過去問</b>：写真やPDFを<b>まとめて選ぶだけ</b>。撮った順に並べ、写真の番号から 問題・解答用紙・解答 に自動で分けます。ちがうところは「🗂 写真の整理」で、写真をタップして 種類の変更・並び替え・回転・削除（あとからでもOK）。番号を選ぶと3つがその問題へ移動します。番号がちがうときは「🔖 番号」で直せます。○△×のスタンプで採点し、「次の×△」で解き直し</li>
       </ol>
       <p class="label" style="margin-top:12px">便利な機能</p>
       <ol class="help">
@@ -4542,7 +4903,23 @@ const ACT = {
   bmrpage: () => { bmrClose(); bmToggle(true); },
   bmradd: b => bmrAdd(b.dataset.pane, +b.dataset.n),
   pgdel: b => delPage(b),
-  pgdelmode: () => { bmToggle(true); toast('消したい写真の右上の「🗑 この写真を削除」を押してください（解答の写真は「📖 解答」を開くと出ます）'); window.scrollTo({top:0, behavior:'smooth'}); },
+  organize: () => openOrganizer(),
+  orgsel: b => { if(!org) return; const k = b.dataset.k; if(org.move){ const p = org.list.find(v => orgKey(v) === k); if(org.sel.includes(k)) toast('ほかの写真をタップしてください'); else orgInsert(p.role, p); return; }
+    org.sel = org.sel.includes(k) ? org.sel.filter(v => v !== k) : [...org.sel, k]; orgRender(); buzz(6); },
+  orgrole: b => org && orgRole(b.dataset.r),
+  orgstep: b => org && orgStep(+b.dataset.v),
+  orgmove: () => { if(org){ org.move = !org.move; orgRender(); } },
+  orgend: b => org && orgInsert(b.dataset.r, null),
+  orgsort: b => { if(!org) return; orgPush(); const r = b.dataset.r, l = orgSorted(org.list.filter(p => p.role === r && !p.del)); org.list = ROLES.flatMap(q => q === r ? [...l, ...org.list.filter(p => p.role === r && p.del)] : org.list.filter(p => p.role === q)); orgRender(); },
+  orgrot: () => org && orgRot(),
+  orgzoom: () => org && orgZoom(),
+  orgdel: () => org && orgDel(),
+  orgundo: () => org && orgUndo(),
+  orgclear: () => { if(org){ org.sel = []; orgRender(); } },
+  orgcancel: () => { if(!org || (org.hist.length && !confirm('変更をやめて、元の並びに戻しますか？'))) return; org = null; closeModal(); },
+  orgdone: () => orgDone(),
+  bmrenum: b => bmRenum(b.dataset.pane),
+  lastdoc: b => openDoc(b.dataset.id),
   bmadd: (b, e) => bmAdd(b, e),
   bmedit: b => bmEdit(b),
   bmauto: () => bmAuto(),
@@ -4612,7 +4989,7 @@ const ACT = {
   },
 };
 document.addEventListener('click', e => {
-  if(e.target.id === 'modal'){ if(!rev) closeModal(); return; }
+  if(e.target.id === 'modal'){ if(!rev && !org && !busy) closeModal(); return; }
   if(e.target.id === 'celebrate'){ closeCeleb(); return; }
   const b = e.target.closest('[data-act]');
   if(!b || b.disabled) return;
@@ -4623,6 +5000,8 @@ document.addEventListener('change', e => {
   if(e.target.id === 'docqsel'){ showDocQ(+e.target.value); return; }
   if(e.target.id === 'bmsel'){ goBm(+e.target.value); return; }
   if(e.target.classList.contains('refill')){ const f = [...e.target.files], k = e.target.dataset.kind; e.target.value = ''; refillPages(k, f); return; }
+  if(e.target.id === 'allfile'){ const w = wiz; quickImport([...e.target.files], w && w.docId, w && w.q); return; }
+  if(e.target.id === 'orgspan'){ if(org) org.span = e.target.checked ? 'rest' : 'one'; return; }
   if(e.target.classList.contains('wizfile')){ wizSet(e.target.dataset.role, [...e.target.files]); return; }
   if(e.target.id === 'setfile'){ const f = e.target.files[0]; e.target.value = ''; if(f) importSetFile(f); return; }
   if(e.target.id === 'bulkfile' && wiz){ wiz.bulk = [...e.target.files]; bulkPreview(); return; }
