@@ -1,0 +1,148 @@
+/* 写真の取り込み画面 */
+
+.pickrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.pickrow .pr-l {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.pickrow .pr-l small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.pickrow .pr-c {
+  font-size: 13px;
+  color: var(--sub);
+}
+.wizname {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 0 0 10px;
+  background: var(--card);
+  color: var(--text);
+}
+.wseg {
+  margin-bottom: 12px;
+}
+.seg button small {
+  font-size: 10px;
+  font-weight: 500;
+}
+.bgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 6px;
+  max-height: 40vh;
+  overflow: auto;
+}
+.bgrid figure {
+  margin: 0;
+  text-align: center;
+}
+.bgrid img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: block;
+}
+.bgrid figcaption {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sub);
+}
+.bgrid figcaption b {
+  color: var(--text);
+}
+.bgrid.rev {
+  max-height: none;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+}
+.bgrid.rev figure {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  background: var(--accent-weak);
+}
+.bgrid.rev figure.odd {
+  border-color: var(--violet);
+  background: var(--violet-weak);
+}
+.bgrid.rev figure.cont {
+  border-style: dashed;
+}
+.bgrid.rev figure.cont img {
+  opacity: 0.75;
+}
+.bgrid.rev img {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.easybox {
+  border: 2px solid var(--accent);
+  background: var(--accent-weak);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 0 0 12px;
+}
+.easybox > b {
+  font-size: 16px;
+}
+.easybox p {
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+.wizmore {
+  margin: 4px 0 0;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.wizmore summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  cursor: pointer;
+}
+.wizmore[open] summary {
+  margin-bottom: 10px;
+}
+.bgrid.ez figure.k-prob {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+.bgrid.ez figure.k-sheet {
+  border-color: var(--sub);
+  background: var(--bg);
+}
+.bgrid.ez figure.k-ans {
+  border-color: var(--violet);
+  background: var(--violet-weak);
+}
+.bgrid.ez figure.k-skip {
+  border-color: var(--ng);
+  background: var(--ng-weak);
+  opacity: 0.6;
+}
+.bgrid.ez figcaption small {
+  display: block;
+  font-size: 9px;
+  color: var(--sub);
+}

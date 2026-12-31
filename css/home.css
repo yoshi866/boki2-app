@@ -1,0 +1,377 @@
+/* ホーム画面と、iPad 横向きの2列表示 */
+
+/* ---------- home ---------- */
+.hello {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hello .sub {
+  margin: 0;
+}
+.lvcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lvbadge {
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--violet-weak);
+  color: var(--violet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.lvbadge small {
+  font-size: 10px;
+  font-weight: 700;
+}
+.lvbadge b {
+  font-size: 20px;
+}
+.lvbody {
+  flex: 1;
+  min-width: 0;
+}
+.lvtitle {
+  font-weight: 800;
+  font-size: 15px;
+}
+.xpbar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 6px 0 2px;
+}
+.xpbar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), #c084fc);
+  border-radius: 4px;
+  transition: width 0.6s;
+}
+.today {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ring {
+  position: relative;
+  flex: 0 0 84px;
+  height: 84px;
+}
+.ring svg {
+  width: 84px;
+  height: 84px;
+  transform: rotate(-90deg);
+}
+.ring .num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.ring .num b {
+  font-size: 22px;
+}
+.ring .num span {
+  font-size: 10px;
+  color: var(--sub);
+}
+.today-r {
+  flex: 1;
+  min-width: 0;
+}
+.kpis {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.kpi b {
+  font-size: 18px;
+  display: block;
+  line-height: 1.2;
+}
+.kpi span {
+  font-size: 11px;
+  color: var(--sub);
+}
+.week {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 44px;
+}
+.week div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.week i {
+  display: block;
+  width: 100%;
+  max-width: 18px;
+  border-radius: 4px;
+  background: var(--line);
+  min-height: 4px;
+}
+.week i.on {
+  background: var(--accent);
+}
+.week i.goal {
+  background: var(--gold);
+}
+.week span {
+  font-size: 9px;
+  color: var(--sub);
+  line-height: 1;
+}
+.week .t span {
+  color: var(--text);
+  font-weight: 800;
+}
+.bigbtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+}
+.bigbtn .ic {
+  font-size: 26px;
+  line-height: 1;
+}
+.bigbtn b {
+  display: block;
+  font-size: 18px;
+}
+.bigbtn small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.quick button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition: transform 0.08s;
+  position: relative;
+}
+.quick button:active {
+  transform: scale(0.97);
+}
+.quick button:disabled {
+  opacity: 0.5;
+}
+.quick .ic {
+  font-size: 22px;
+  line-height: 1.2;
+  display: block;
+}
+.quick b {
+  display: block;
+  font-size: 15px;
+  margin-top: 2px;
+}
+.quick small {
+  display: block;
+  font-size: 11px;
+  color: var(--sub);
+}
+.quick .dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--ng);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0 7px;
+  line-height: 18px;
+}
+details.card > summary {
+  list-style: none;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.card > summary::-webkit-details-marker {
+  display: none;
+}
+details.card > summary::after {
+  content: "＋";
+  color: var(--sub);
+}
+details.card[open] > summary::after {
+  content: "－";
+}
+details.card[open] > summary {
+  margin-bottom: 12px;
+}
+.seg {
+  display: flex;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+}
+.seg button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  padding: 9px 4px;
+  font-size: 14px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.seg button.on {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.label {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.chip {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.chip.on {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  color: var(--text);
+  font-weight: 700;
+}
+.grp {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 4px 0 6px;
+}
+.intro {
+  border: 2px solid var(--accent);
+  background: var(--accent-weak);
+}
+.intro ol {
+  margin: 6px 0 12px;
+  padding-left: 1.3em;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.note {
+  font-size: 12px;
+  color: var(--sub);
+  text-align: center;
+  margin: 6px 0 0;
+}
+/* ---------- iPad 横向き：2列レイアウト ---------- */
+@media (min-width: 900px) {
+  #view.v-home,
+  #view.v-stats,
+  #view.v-exams {
+    max-width: 1060px;
+  }
+  .hgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 18px;
+    align-items: start;
+  }
+  .hgrid > .hA {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hgrid > .hB {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .hgrid > .hC {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #view.v-settings {
+    max-width: 720px;
+  }
+}
+.docbig {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  margin: 0 0 14px;
+  padding: 12px 16px;
+}
+.docbig .ic {
+  font-size: 24px;
+}
+.docbig > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.docbig b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docbig small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.docbig i {
+  font-style: normal;
+  color: var(--sub);
+}

@@ -1,0 +1,496 @@
+/* 計算メモのパネル（メモ・電卓・問題・解答） */
+
+.padbtn.on {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  color: var(--text);
+}
+#pad {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  background: var(--card);
+  flex-direction: column;
+}
+body.padable.pad-on #pad {
+  display: flex;
+}
+.padhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.padhead b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.padhead .inkbar {
+  flex: 1;
+  flex-wrap: nowrap;
+}
+.sidebtn {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sidebtn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 520px) {
+  .padhead b {
+    display: none;
+  }
+  .padhead {
+    gap: 5px;
+    padding: 8px;
+  }
+  .padhead .inkbar {
+    gap: 5px;
+  }
+  .padhead .tool {
+    min-width: 34px;
+    height: 36px;
+    padding: 0 6px;
+  }
+}
+.padpaper {
+  flex: 1;
+  background-color: var(--card);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+@media (min-width: 900px) {
+  :root {
+    --padw: min(46vw, 640px);
+  }
+  #pad {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--padw);
+    border-left: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  body.padable.pad-on {
+    padding-right: var(--padw);
+  }
+  /* 左利き用：メモを左側に */
+  body.pad-left #pad {
+    right: auto;
+    left: 0;
+    border-left: none;
+    border-right: 1px solid var(--line);
+  }
+  body.padable.pad-on.pad-left {
+    padding-right: 0;
+    padding-left: var(--padw);
+  }
+}
+@media (max-width: 899.98px) {
+  #pad {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--padh);
+    border-top: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: height 0.2s;
+  }
+  body.padable.pad-on #view {
+    padding-bottom: calc(var(--padh) + 24px);
+  }
+  body.padable.pad-on .actions.sticky,
+  body.padable.pad-on .oxbtns.sticky {
+    bottom: var(--padh);
+  }
+  body.padable.pad-on .toast {
+    bottom: calc(var(--padh) + 80px);
+  }
+}
+@media (min-width: 900px) {
+  body.padable:not(.pad-on) #view:has(.exsheet, .docpages) {
+    max-width: 960px;
+  }
+}
+
+.padtabs {
+  display: none;
+  margin: 0;
+  flex: 0 0 auto;
+}
+.padtabs button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.padtabs {
+  display: flex;
+}
+#padProb {
+  display: none;
+}
+body.pad-prob #padProb {
+  display: block;
+}
+body.pad-prob #padInk,
+body.pad-prob #padAns {
+  display: none;
+}
+body.pad-prob #pad .inkbar {
+  display: none;
+}
+body.pad-prob #pad .padhead {
+  justify-content: space-between;
+}
+.zbtn {
+  display: none;
+}
+body.pad-prob .zbtn,
+body.pad-ans .zbtn {
+  display: inline-flex;
+}
+.zwrap {
+  min-width: 100%;
+}
+.padans .pgwrap {
+  margin-bottom: 8px;
+}
+.padhead > b {
+  display: none;
+}
+body.pad-calc #padInk {
+  display: none;
+}
+body.pad-calc #pad .inkbar {
+  display: none;
+}
+body.pad-calc #pad .padhead {
+  justify-content: space-between;
+}
+.calcui {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 0;
+}
+body.pad-calc .calcui {
+  display: flex;
+}
+.cdisp {
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 12px;
+  text-align: right;
+}
+.cdisp .cl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.cdisp .cm {
+  font-weight: 800;
+  color: var(--violet);
+}
+.cdisp b {
+  display: block;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctape {
+  flex: 0 1 auto;
+  max-height: 84px;
+  overflow: auto;
+  font-size: 12px;
+  color: var(--sub);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.ctape:empty {
+  display: none;
+}
+.ckeys {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(44px, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+.ck {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.06s;
+}
+.ck:active {
+  transform: scale(0.94);
+  background: var(--accent-weak);
+}
+.ck.op {
+  background: var(--accent-weak);
+  color: var(--accent);
+  font-size: 24px;
+}
+.ck.eq {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+.ck.fn {
+  font-size: 15px;
+  color: var(--sub);
+}
+.ck.cl {
+  color: var(--ng);
+}
+.cins {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.padans {
+  display: none;
+  flex: 1;
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+body.pad-ans #padInk {
+  display: none;
+}
+body.pad-ans .padans {
+  display: block;
+}
+body.pad-ans #pad .inkbar {
+  display: none;
+}
+body.pad-ans #pad .padhead {
+  justify-content: space-between;
+}
+/* メモの上の段：選んでいるタブだけ文字を出して、はみ出さないように */
+.padhead .tool {
+  min-width: 36px;
+  padding: 0 6px;
+}
+.padhead .inkbar {
+  min-width: 0;
+}
+
+/* ---------- メモ・電卓・問題・解答のパネル ---------- */
+body {
+  --padh: 52vh;
+}
+body.pad-calc {
+  --padh: min(560px, 82vh);
+} /* 電卓はキーが6段あるので、少し高くする */
+body.pad-tall {
+  --padh: 84vh;
+}
+@supports (height: 1dvh) {
+  body {
+    --padh: 52dvh;
+  }
+  body.pad-calc {
+    --padh: min(560px, 82dvh);
+  }
+  body.pad-tall {
+    --padh: 84dvh;
+  }
+}
+.grab {
+  display: none;
+}
+.padhead {
+  gap: 6px;
+  padding: 8px 10px;
+}
+.padtabs {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.padtabs button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--sub);
+}
+.padtabs button i {
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1;
+}
+.padtabs .tab-memo,
+.padtabs .tab-calc,
+body.has-prob .padtabs .tab-prob,
+body.has-ans .padtabs .tab-ans {
+  display: inline-flex;
+}
+.padtabs button.on {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 800;
+  box-shadow: none;
+}
+.padhead .sp {
+  flex: 1;
+}
+.sizebtn {
+  display: none;
+}
+.closebtn {
+  font-size: 15px;
+}
+.padtools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.padtools::-webkit-scrollbar {
+  display: none;
+}
+.padtools .inkbar {
+  flex: 1 0 auto;
+  flex-wrap: nowrap;
+}
+.padtools .zbtn {
+  margin-left: auto;
+  white-space: nowrap;
+}
+body.pad-calc .padtools {
+  display: none;
+}
+body.pad-prob .padtools .inkbar,
+body.pad-ans .padtools .inkbar {
+  display: none;
+}
+/* 電卓：キーはパネルの高さに合わせて伸び縮みする（はみ出さない） */
+.ckeys {
+  grid-auto-rows: minmax(0, 1fr);
+}
+.ck {
+  min-height: 0;
+}
+@media (max-width: 899.98px) {
+  .grab {
+    display: block;
+    width: 100%;
+    height: 16px;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .grab::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line);
+    margin: 6px auto 0;
+  }
+  .padhead {
+    padding: 2px 10px 8px;
+  }
+  .sizebtn {
+    display: inline-flex;
+    gap: 3px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .sizebtn i {
+    font-style: normal;
+  }
+  .calcui {
+    padding: 8px 10px;
+    gap: 6px;
+    max-width: none;
+  }
+  .cdisp {
+    padding: 4px 12px;
+  }
+  .cdisp b {
+    font-size: 30px;
+  }
+  .ctape {
+    max-height: 38px;
+  }
+  .ckeys {
+    gap: 7px;
+  }
+  .ck {
+    font-size: 24px;
+    border-radius: 14px;
+  }
+  .ck.fn {
+    font-size: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .padhead {
+    gap: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .padtabs button {
+    padding: 6px 7px;
+    font-size: 12px;
+    gap: 2px;
+  }
+  .padtabs button i {
+    font-size: 14px;
+  }
+  .sizebtn {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .padhead .tool {
+    min-width: 36px;
+  }
+}
+@media (max-width: 380px) {
+  .sizebtn span {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .padtabs button span {
+    display: none;
+  }
+}

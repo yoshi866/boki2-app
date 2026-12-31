@@ -1,0 +1,585 @@
+/* 本試験形式・模擬試験 */
+
+/* ---------- 本試験形式 ---------- */
+.exbig {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background: var(--violet-weak);
+  color: var(--text);
+  border: 1.5px solid var(--violet);
+}
+.exbig .ic {
+  font-size: 26px;
+  line-height: 1;
+}
+.exbig b {
+  display: block;
+  font-size: 16px;
+  color: var(--violet);
+}
+.exbig small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.exrow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  padding: 10px 2px;
+}
+.card h2 + .exrow {
+  border-top: none;
+}
+.exl {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.exl .tag {
+  align-self: flex-start;
+}
+.exl b {
+  font-size: 15px;
+}
+.exl small {
+  font-size: 12px;
+  color: var(--sub);
+}
+.exs {
+  font-weight: 800;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.exs small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.docrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.docrow .exrow {
+  flex: 1;
+}
+.filebtn {
+  text-align: center;
+  cursor: pointer;
+}
+.exhead {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.extools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.extools .inkbar {
+  flex: 1 1 300px;
+}
+.exmode {
+  margin: 0;
+  flex: 0 0 auto;
+}
+.exmode button {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.fingerbtn {
+  white-space: nowrap;
+}
+.timer.over {
+  color: var(--ng);
+}
+.exsheet {
+  border-radius: 16px;
+}
+.exsheet canvas {
+  z-index: 2;
+}
+.paper {
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.paper p {
+  margin: 6px 0;
+}
+.extitle {
+  font-size: 17px;
+  margin: 2px 0 8px;
+}
+.sh2 {
+  font-weight: 800;
+  font-size: 13px;
+  margin: 12px 0 4px !important;
+}
+.note2 {
+  font-size: 12px;
+  color: var(--sub);
+}
+.ol2 {
+  margin: 4px 0 8px;
+  padding-left: 1.4em;
+}
+.ol2 li {
+  margin: 2px 0;
+}
+.ansh {
+  font-size: 15px;
+  margin: 22px 0 8px;
+  padding: 6px 10px;
+  background: var(--accent-weak);
+  border-radius: 8px;
+}
+.tb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+.tb th,
+.tb td {
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  vertical-align: middle;
+}
+.tb th {
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 12px;
+}
+.tb td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tb td.in {
+  padding-left: 20px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 620px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+.bk {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  margin: 3px 2px 0;
+}
+.bx {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 9.5em;
+  height: 46px;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+}
+.bk.s .bx {
+  width: 5em;
+}
+.bk.c .bx {
+  width: auto;
+  padding: 0 4px 0 18px;
+}
+.bx .no {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.exin {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 0 8px 0 18px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.exin:focus {
+  background: var(--accent-weak);
+  border-radius: 6px;
+}
+.chb {
+  position: relative;
+  z-index: 3;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.chb.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.chb.ans:not(.on) {
+  border-color: var(--ng);
+  color: var(--ng);
+  border-style: dashed;
+}
+.ca {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 28px;
+  visibility: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.graded .ca {
+  visibility: visible;
+}
+.ca em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--ng);
+  margin-right: 2px;
+}
+.bk.c .ca em {
+  display: none;
+}
+.mkb {
+  position: relative;
+  z-index: 3;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--sub);
+  border-radius: 6px;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+}
+.mkb.o.on {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+.mkb.x.on {
+  background: var(--ng);
+  color: #fff;
+  border-color: var(--ng);
+}
+.bk.ok .bx {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-weak);
+}
+.bk.ng .bx {
+  border-color: var(--ng);
+  box-shadow: 0 0 0 3px var(--ng-weak);
+}
+.calc {
+  position: relative;
+  height: 460px;
+  margin-top: 18px;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  opacity: 0.9;
+}
+.calc span {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  font-size: 12px;
+  color: var(--sub);
+  background: var(--card);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+.exex {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.exex p {
+  margin: 0 0 10px;
+}
+.exex .tip {
+  background: var(--gold-weak);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.selfq {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ---------- 模擬試験 ---------- */
+.msec {
+  display: none;
+}
+.msec.on {
+  display: block;
+}
+.mtabs {
+  margin: 8px 0 0;
+}
+.mtabs button {
+  padding: 7px 2px;
+  font-size: 13px;
+}
+.mockcard {
+  border: 2px solid var(--violet);
+}
+.mockcard h2 {
+  color: var(--violet);
+}
+.mq {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+}
+.mq.ok {
+  border-color: var(--ok);
+}
+.mq.ng {
+  border-color: var(--ng);
+}
+.mqq {
+  margin: 0 0 6px !important;
+  font-size: 14px;
+}
+.jf {
+  table-layout: fixed;
+}
+.jf th.dh {
+  background: var(--debit-weak);
+  color: var(--debit);
+}
+.jf th.ch {
+  background: var(--credit-weak);
+  color: var(--credit);
+}
+.jf td {
+  padding: 3px;
+}
+.jsel,
+.jamt {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 40px;
+  font: inherit;
+  font-size: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  padding: 0 6px;
+}
+.jamt {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.jsel:focus,
+.jamt:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.jres:empty {
+  display: none;
+}
+.jres {
+  margin-top: 8px;
+}
+.mres {
+  margin: 8px 0;
+}
+.mres td {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 4px;
+}
+.mres td:last-child {
+  width: 45%;
+}
+.mres .meter {
+  display: block;
+  margin: 0;
+}
+.mres .link {
+  padding: 0;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.jumpdocs {
+  display: block;
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+@media (min-width: 900px) {
+  .jumpdocs {
+    display: none;
+  }
+}
+/* ---------- 解答欄の見た目 ---------- */
+.tb td:has(> .bk) {
+  text-align: right;
+  white-space: nowrap;
+}
+.taccount td:nth-child(odd) {
+  white-space: nowrap;
+  width: 6.5em;
+}
+.ca {
+  height: 24px;
+  width: 0;
+  min-width: 100%;
+  gap: 3px;
+}
+.mkb {
+  width: 26px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.ca em {
+  flex-shrink: 0;
+}
+.bx {
+  width: 10em;
+}
+.exrow {
+  transition: background 0.1s;
+  border-radius: 8px;
+}
+.exrow:active {
+  background: var(--bg);
+}
+.extools {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.extools::-webkit-scrollbar {
+  display: none;
+}
+.extools .inkbar {
+  flex: 1 0 auto;
+  flex-wrap: nowrap;
+}
+.extools > * {
+  flex-shrink: 0;
+}
+@media (max-width: 520px) {
+  .paper {
+    padding: 12px 10px;
+  }
+  .tb {
+    font-size: 12px;
+  }
+  .tb th,
+  .tb td {
+    padding: 4px 5px;
+  }
+  .bx {
+    width: 6em;
+    height: 42px;
+  }
+  .bk.s .bx {
+    width: 4.4em;
+  }
+  .ca {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: 48px;
+    gap: 2px 4px;
+  }
+  .ca em {
+    flex: 0 0 100%;
+    margin: 0;
+    line-height: 18px;
+  }
+  .mkb {
+    width: 30px;
+    height: 24px;
+  }
+  .taccount td:nth-child(odd) {
+    width: auto;
+  }
+  .extools span.lb {
+    display: none;
+  }
+  .extools .inkbar [data-op="blue"],
+  .extools .inkbar [data-op="redo"] {
+    display: none;
+  }
+  .exmode button {
+    padding: 7px 9px;
+  }
+  .exin {
+    font-size: 15px;
+    padding: 0 5px 0 14px;
+  }
+  .jsel,
+  .jamt {
+    font-size: 13px;
+    padding: 0 3px;
+    height: 38px;
+  }
+  .mq {
+    padding: 8px;
+  }
+  .prow .pn {
+    flex-basis: 96px;
+  }
+  .pnote {
+    margin-left: 106px;
+  }
+}

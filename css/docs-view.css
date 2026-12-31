@@ -1,0 +1,273 @@
+/* 取り込んだ問題セットを解く画面（スタンプ・ページ・読めない写真の案内） */
+
+.docpages {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pg {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+.pg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.pgno {
+  text-align: center;
+  font-size: 12px;
+  color: var(--sub);
+  margin: 2px 0 8px;
+}
+.doctitle {
+  max-width: 40vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qnav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+.qnav select {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  padding: 0 8px;
+}
+.qbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.padans img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.ansbtn {
+  white-space: nowrap;
+}
+.docstatus {
+  margin: 0 0 6px;
+}
+.pgfoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 2px 14px;
+}
+.pgfoot .pgno {
+  margin: 0;
+  flex: 0 0 auto;
+}
+.pmk {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+.pmb {
+  width: 46px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sub);
+  padding: 0;
+}
+.pmb.o.on {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.pmb.s.on {
+  background: var(--warn);
+  border-color: var(--warn);
+  color: #fff;
+}
+.pmb.x.on {
+  background: var(--ng);
+  border-color: var(--ng);
+  color: #fff;
+}
+.pgfoot .link {
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+.only-ng .pgwrap[data-m="o"] {
+  display: none;
+}
+.onlyng-empty {
+  display: none;
+  margin: 20px 0;
+}
+.docpages.only-ng.empty + .onlyng-empty.show {
+  display: block;
+}
+.filtbtn.on {
+  border-color: var(--warn);
+  background: var(--warn-weak);
+  color: var(--warn);
+}
+.docadd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.docadd .btn {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tool.stp {
+  font-size: 18px;
+  font-weight: 800;
+  padding: 0;
+  min-width: 36px;
+}
+.tool.stp.o {
+  color: #16a34a;
+}
+.tool.stp.s {
+  color: #d97706;
+}
+.tool.stp.x {
+  color: #dc2626;
+}
+.stps {
+  display: inline-flex;
+  gap: 4px;
+  padding-left: 6px;
+  margin-left: 2px;
+  border-left: 1.5px solid var(--line);
+}
+.qnav {
+  flex-wrap: wrap;
+}
+.qmulti {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.qnav.single .qmulti {
+  display: none;
+}
+.stsum {
+  font-weight: 800;
+  font-size: 14px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.qnav.single .stsum {
+  margin-left: 0;
+  flex: 1;
+}
+.stsum .sub {
+  font-weight: 500;
+}
+
+.lostpg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  background: var(--ng-weak);
+  color: var(--text);
+  font-size: 13px;
+}
+.lostpg b {
+  color: var(--ng);
+  font-size: 15px;
+}
+.lostbar {
+  border: 2px solid var(--ng);
+}
+.lostbtns {
+  display: grid;
+  gap: 8px;
+}
+.lostbtns .btn {
+  margin: 0;
+  text-align: center;
+  cursor: pointer;
+}
+.lostbtns .btn small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.anspg img,
+.pg img {
+  background: #fff;
+}
+.exhead .homebtn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.exhead .qtop-r {
+  min-width: 0;
+}
+.exhead .doctitle {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nostamp [data-act="docbad"] {
+  display: none;
+}
+@media (max-width: 520px) {
+  .v-doc .exhead .homebtn {
+    padding-left: 9px;
+    padding-right: 9px;
+    font-size: 13px;
+  }
+  .v-doc .doctitle {
+    font-size: 12px;
+  }
+  .v-doc .bmbtn:not(.warn) .lb {
+    display: none;
+  }
+}
+/* 文書の画面：スタンプがまだないときの説明は、狭い画面では出さない */
+@media (max-width: 520px) {
+  .stsum .sub {
+    display: none;
+  }
+}
