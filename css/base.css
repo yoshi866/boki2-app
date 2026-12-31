@@ -1,0 +1,358 @@
+/* 全画面で共通の部品：色・文字・カード・ボタン・モーダル・下のナビ */
+
+:root {
+  --bg: #f3f5f7;
+  --card: #ffffff;
+  --text: #1f2933;
+  --sub: #5f6b7a;
+  --line: #e2e6ea;
+  --accent: #0f766e;
+  --accent-weak: #e0f2f1;
+  --accent-text: #ffffff;
+  --debit: #1d4ed8;
+  --debit-weak: #eff4ff;
+  --credit: #c2410c;
+  --credit-weak: #fff4ed;
+  --ok: #15803d;
+  --ok-weak: #e8f7ee;
+  --ng: #dc2626;
+  --ng-weak: #fdecec;
+  --warn: #b45309;
+  --warn-weak: #fff7e0;
+  --yt: #c4302b;
+  --yt-weak: #fdeceb;
+  --gold: #d97706;
+  --gold-weak: #fef3c7;
+  --violet: #7c3aed;
+  --violet-weak: #f1ebff;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111518;
+    --card: #1b2126;
+    --text: #e6e9ec;
+    --sub: #9aa5b1;
+    --line: #2d353c;
+    --accent: #2dd4bf;
+    --accent-weak: #123a37;
+    --accent-text: #06201d;
+    --debit: #7aa2ff;
+    --debit-weak: #18223a;
+    --credit: #ff9a62;
+    --credit-weak: #3a2216;
+    --ok: #4ade80;
+    --ok-weak: #123222;
+    --ng: #f87171;
+    --ng-weak: #3a1717;
+    --warn: #fbbf24;
+    --warn-weak: #3a2e10;
+    --yt: #ff7b72;
+    --yt-weak: #3a1a19;
+    --gold: #fbbf24;
+    --gold-weak: #3a2e10;
+    --violet: #b69cff;
+    --violet-weak: #2a2140;
+    --shadow: none;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+html {
+  touch-action: manipulation;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+#view {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+}
+body.quiz #view {
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+h1 {
+  font-size: 20px;
+  margin: 0 0 2px;
+  line-height: 1.35;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.sub {
+  color: var(--sub);
+  font-size: 13px;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.center {
+  text-align: center;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--line);
+  color: var(--text);
+  transition: transform 0.08s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.btn.ghost {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--sub);
+}
+.btn.warn {
+  background: var(--warn-weak);
+  color: var(--warn);
+}
+.btn.danger {
+  background: var(--ng-weak);
+  color: var(--ng);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn + .btn {
+  margin-top: 10px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions .btn {
+  margin: 0;
+}
+.actions .btn.ghost {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 14px 12px;
+  font-size: 14px;
+}
+.link {
+  background: none;
+  border: none;
+  color: var(--sub);
+  padding: 6px 0;
+  font-size: 14px;
+}
+.meter {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.mini {
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  background: transparent;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+a.mini {
+  text-decoration: none;
+  display: inline-block;
+}
+.r-good {
+  color: var(--ok);
+}
+.r-mid {
+  color: var(--warn);
+}
+.r-bad {
+  color: var(--ng);
+}
+.r-none {
+  color: var(--sub);
+}
+.bg-good {
+  background: var(--ok);
+}
+.bg-mid {
+  background: var(--warn);
+}
+.bg-bad {
+  background: var(--ng);
+}
+
+/* ---------- modal / celebration ---------- */
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 40;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+#modal.show {
+  display: flex;
+}
+#modal .sheet {
+  background: var(--card);
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  animation: up 0.25s;
+}
+@keyframes up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.basics {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+.basics th,
+.basics td {
+  padding: 8px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.basics th:first-child {
+  background: var(--debit-weak);
+  color: var(--debit);
+}
+.basics th:last-child {
+  background: var(--credit-weak);
+  color: var(--credit);
+}
+#celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 24px;
+}
+#celebrate.show {
+  display: flex;
+}
+#celebrate .box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 24px 20px;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+  animation: pop 0.4s;
+}
+#celebrate .ic {
+  font-size: 56px;
+  line-height: 1.2;
+}
+#celebrate h2 {
+  margin: 6px 0 4px;
+  font-size: 20px;
+}
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 55;
+}
+
+/* ---------- nav ---------- */
+#nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 20;
+}
+#nav button {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 8px 0 10px;
+  font-size: 11px;
+  color: var(--sub);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+#nav button svg {
+  width: 24px;
+  height: 24px;
+}
+#nav button.on {
+  color: var(--accent);
+  font-weight: 700;
+}
+body.quiz #nav {
+  display: none;
+}
+body:has(#modal.show) .toast {
+  bottom: auto;
+  top: calc(16px + env(safe-area-inset-top));
+  z-index: 70;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

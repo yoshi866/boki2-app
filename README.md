@@ -1,6 +1,6 @@
 # 簿記2級 トレーニング
 
-日商簿記2級の仕訳問題をスマホ・iPad（Apple Pencil対応）で練習するためのWebアプリです。アプリ本体は `index.html` の1ファイルで、ほかにホーム画面用アイコン（`icon-*.png`・`manifest.webmanifest`）とオフライン用の `sw.js` があります。
+日商簿記2級の仕訳問題をスマホ・iPad（Apple Pencil対応）で練習するためのWebアプリです。変換や組み立て（ビルド）は不要で、`main` ブランチに入れたファイルがそのまま公開されます。中身の説明は「[ファイルの構成](#ファイルの構成)」を見てください。
 
 ## できること
 
@@ -52,7 +52,7 @@
 ### 問題について
 
 - 全169問（商業簿記124問・工業簿記45問）。日商簿記2級の出題範囲に沿って、このアプリのために作成したオリジナル問題です（市販の問題集や過去問の転載ではありません）
-- 各問題は「借方合計＝貸方合計」「ひっかけ選択肢が正解と重複しない」などを自動テストで確認しています
+- 各問題は「借方合計＝貸方合計」「ひっかけ選択肢が正解と重複しない」などを `tests/check.js` で確認しています
 
 ### 本試験形式の問題
 
@@ -68,29 +68,13 @@
 |---|---|
 | 商品売買・収益／手形・電子記録債権／有価証券／固定資産・リース／引当金／外貨建取引／税金・税効果／純資産・合併／本支店・その他／連結会計 | 材料費／労務費／経費・製造間接費／製品・標準原価・差異／本社工場会計 |
 
-## GitHub Pages で公開する手順
-
-### 1. ファイルを `main` ブランチに入れる
-
-アプリのファイルは作業用ブランチ `claude/cool-gates-8vdvn6` にあります。まず `main` に取り込みます。
-
-1. https://github.com/yoshi866/boki2-app を開く
-2. 上部に黄色い帯で「claude/cool-gates-8vdvn6 had recent pushes」と出ていれば **Compare & pull request** を押す
-   （出ていない場合は **Pull requests** タブ → **New pull request** → `compare:` で `claude/cool-gates-8vdvn6` を選ぶ）
-3. **Create pull request** を押す
-4. 次の画面で **Merge pull request** → **Confirm merge** を押す
-
-### 2. GitHub Pages をオンにする
-
-1. リポジトリの **Settings**（歯車アイコン）を開く
-2. 左メニューの **Pages** を開く
-3. **Build and deployment** の **Source** で **Deploy from a branch** を選ぶ
-4. **Branch** で `main`、フォルダは `/ (root)` を選んで **Save**
-5. 1〜2分待ってページを再読み込みすると、上部に公開URLが表示されます
+## 公開のしかた
 
 公開URL： **https://yoshi866.github.io/boki2-app/**
 
-### 3. スマホのホーム画面に追加する（おすすめ）
+GitHub Pages で公開しています（**Settings** → **Pages** → **Deploy from a branch** → `main`、`/ (root)`）。`main` にファイルを入れると、数分後に公開ページへ反映されます。
+
+### スマホのホーム画面に追加する（おすすめ）
 
 - **iPhone（Safari）**：公開URLを開く → 共有ボタン（□に↑）→「ホーム画面に追加」
 - **Android（Chrome）**：公開URLを開く → 右上の︙ →「ホーム画面に追加」
@@ -112,10 +96,17 @@
 
 ## 問題を追加・修正したいとき
 
-本試験形式の問題は `const EXAMS = [` の部分です。`sheet` の中の `[[キー]]` が解答欄、`ans` が正解です（`[[キー=有利|不利]]` で選択式）。
+GitHub 上でファイルを開き、鉛筆アイコン（Edit）から直接編集して **Commit changes** すれば、数分後に公開ページにも反映されます。
 
+| 直したいもの | ファイル |
+|---|---|
+| 仕訳の問題 | `js/data/questions.js` |
+| 仕訳の解説（ポイント・ひっかけ） | `js/data/explanations.js` |
+| 本試験形式の問題 | `js/data/exams.js` |
+| 勘定科目の分類（資産・負債など） | `js/data/accounts.js` |
+| 分野の名前・講義動画 | `js/data/categories.js` |
 
-`index.html` の中の `const QS = [` から始まる部分が問題データです。次の形式で1問ずつ書かれています。
+仕訳の問題は、次の形式で1問ずつ書かれています。
 
 ```js
 {id:'s01', cat:'shohin', q:'問題文',
@@ -123,6 +114,51 @@
  e:'解説'},
 ```
 
-- `id` は他と重ならない名前にしてください（記録はこのidで保存されます）
-- `cat` は分野（`CATS` に一覧があります）
-- GitHub上でファイルを開き、鉛筆アイコン（Edit）から直接編集して **Commit changes** すれば、数分後に公開ページにも反映されます
+- `id` は他と重ならない名前にしてください。**一度公開した `id` は変えないでください**（学習記録はこの id で保存されます）
+- `cat` は分野（`categories.js` に一覧があります）
+- 問題を足したら、同じ `id` の解説を `explanations.js` に、新しい勘定科目があれば分類を `accounts.js` に足します
+- 本試験形式は、`sheet` の中の `[[キー]]` が解答欄、`ans` が正解です（`[[キー=有利|不利]]` で選択式）
+
+## ファイルの構成
+
+`index.html` は骨組みだけで、見た目は `css/`、動きは `js/`、問題は `js/data/` に分かれています。
+
+| 機能 | 動き（`js/`） | 見た目（`css/`） |
+|---|---|---|
+| 学習記録の保存・集計／レベル・バッジ | `storage.js`／`rewards.js` | `base.css` |
+| 共通の小さな関数／画面の切り替え・モーダル | `util.js`／`nav.js` | `base.css` |
+| ホーム | `home.js` | `home.css` |
+| 仕訳の出題・解説／○×スピード | `quiz.js`／`ox.js` | `quiz.css` |
+| 本試験形式・模擬試験 | `exam.js` | `exam.css` |
+| 手書き（Apple Pencil） | `ink.js` | `ink.css` |
+| 計算メモのパネル／電卓 | `pad.js`／`calc.js` | `pad.css` |
+| 写真の保存（IndexedDB）・一覧 | `docs-store.js` | `docs-view.css` |
+| 写真の取り込み | `docs-import.js` | `docs-import.css` |
+| 写真の整理 | `docs-organize.js` | `docs-organize.css` |
+| 取り込んだ問題を解く画面 | `docs-view.js` | `docs-view.css` |
+| 端末どうしの受け渡し（`.boki2`） | `docs-share.js` | ― |
+| 写真から番号・種類を読み取る | `number-detect.js` | ― |
+| 問題番号のしおり／番号チェック画面 | `number-marks.js`／`number-review.js` | `number-marks.css` |
+| 成績・予想得点／設定 | `stats.js`／`settings.js` | `stats.css` |
+| ボタンを押したときの処理の一覧 | `actions.js` | ― |
+| 起動・入力欄のイベント | `main.js` | ― |
+
+そのほか：`sw.js`（オフライン対応）、`manifest.webmanifest`・`icon-*.png`（ホーム画面用）、`tests/check.js`（まちがい探し）
+
+### プログラムを直すとき
+
+- **ボタン**は、HTML に `data-act="名前"` と書き、同じ名前の処理を `actions.js` に足します。
+- **ファイルを足したら**、`index.html` に1行足します。`sw.js` は一覧を `index.html` から読み取るので、直さなくて大丈夫です。
+- どのファイルの関数・変数も、ほかのファイルからそのまま使えます（同じ名前を2か所で作るとエラーになります）。`css/`・`js/` は、`index.html` に書いた順番に読み込まれます。
+- 直したあとは、次のコマンドでまちがいがないか確かめられます（Node.js 20 以上。追加のインストールは不要）。
+
+```bash
+node tests/check.js
+```
+
+### 変えてはいけないもの（変えると、保存済みのデータが読めなくなります）
+
+- 保存先の名前：`boki2_trainer_v1`（学習記録）、`boki2_glyphs`（覚えた数字の形）、IndexedDB の `boki2_docs`（写真・書き込み）
+- 問題の `id`（学習記録と結びついています）
+- 取り込んだ写真のページ番号。書き込みと番号のしおりはページ番号で結びついているので、写真を消すときも詰めずに `del:true` の印をつけ、並び替えは順番（`o`）だけを書きかえます
+- 教科書や市販の問題集の写真・内容は、このリポジトリに入れないでください（著作権）

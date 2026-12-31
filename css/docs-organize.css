@@ -1,0 +1,197 @@
+/* 写真の整理 */
+
+/* ---------- 写真の整理 ---------- */
+.orgs {
+  border-left: 5px solid var(--rc);
+  background: var(--bg);
+  border-radius: 0 12px 12px 0;
+  padding: 8px 10px 10px;
+  margin: 10px 0 0;
+}
+.orgs.r-prob,
+.rk-prob {
+  --rc: var(--debit);
+}
+.orgs.r-sheet,
+.rk-sheet {
+  --rc: var(--accent);
+}
+.orgs.r-ans,
+.rk-ans {
+  --rc: var(--credit);
+}
+.orgs {
+  color: var(--text);
+}
+.orgs h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--rc);
+}
+.orgs h3 span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.orgs h3 .mini {
+  margin-left: auto;
+}
+.orgs > .sub {
+  margin: 0;
+}
+.orgg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+.orgp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  overflow: hidden;
+  min-width: 0;
+}
+.orgp .ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3/4;
+  font-size: 11px;
+  color: var(--sub);
+  overflow: hidden;
+}
+.orgp img {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.orgp .cap {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  justify-content: center;
+  min-height: 20px;
+  line-height: 20px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.orgp .cap small {
+  font-size: 10px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.orgp.sel {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px var(--violet-weak);
+}
+.orgp .sn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 12px;
+  background: var(--violet);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+}
+.orgend {
+  border: 2px dashed var(--violet);
+  border-radius: 10px;
+  background: none;
+  color: var(--violet);
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 90px;
+}
+.orgk,
+.orgt {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.orgk span {
+  font-size: 12px;
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.orgk .tool {
+  flex: 1;
+  border-color: var(--rc);
+  color: var(--rc);
+  font-weight: 800;
+  font-size: 14px;
+  height: 42px;
+}
+.orgk .tool.on {
+  background: var(--rc);
+  color: var(--card);
+}
+.orgspan {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sub);
+  margin: 6px 0;
+  min-height: 26px;
+}
+.orgspan input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.orgt {
+  margin: 2px 0 8px;
+}
+.orgt .tool {
+  flex: 1 1 auto;
+  padding: 0 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  height: 40px;
+  min-width: 0;
+}
+.orgt .del {
+  color: var(--ng);
+}
+.orgsheet .bmpad .actions .btn {
+  padding: 12px 10px;
+}
+.zoomview {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.88);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.zoomview img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.zoomview span {
+  position: absolute;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
